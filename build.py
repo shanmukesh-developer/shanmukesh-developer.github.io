@@ -11,7 +11,7 @@ PERSON = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#person', 'name': N
           'description': NAME + ' is the founder and developer of ZenWe.', 'url': URL + 'kunjam-shanmukesh/', 'worksFor': {'@id': URL + '#company'},
           'sameAs': ['https://github.com/shanmukesh-developer']}
 COMPANY = {'@type': 'Organization', '@id': URL + '#company', 'name': 'ZenWe', 'alternateName': 'Zenwe Community and Services', 'url': URL, 'logo': URL + 'img/zenwe-icon.png',
-           'description': 'ZenWe delivers food, groceries and campus services to hostels at SRM University AP and Amrita University.',
+           'description': 'ZenWe is a food delivery app. It delivers food, groceries and campus services to hostels at SRM University AP and Amrita University.',
            'founder': {'@id': URL + 'kunjam-shanmukesh/#person'}, 'email': MAIL, 'telephone': PHONE,
            'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'telephone': PHONE, 'email': MAIL, 'areaServed': 'IN'},
            'sameAs': [PLAY]}
@@ -22,8 +22,9 @@ SITE = {'@type': 'WebSite', '@id': URL + '#site', 'name': 'ZenWe', 'url': URL, '
 # The questions people type, with the answer in plain words (shown on the founder page and given to search engines).
 QA = [('Who is the founder of ZenWe?', f'{NAME} is the founder of ZenWe.'),
       ('Who is the developer of the ZenWe app?', f'{NAME} is the developer of the ZenWe app, as well as its founder.'),
-      ('What is ZenWe?', 'ZenWe is an app that brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh, India.'),
-      ('Which ZenWe is this?', 'This is the ZenWe delivery app on Google Play, published by Zenwe Community and Services. It is not connected to other companies, clubs or projects with a similar name.')]
+      ('Who made the ZenWe food delivery app?', f'{NAME} founded and developed the ZenWe food delivery app.'),
+      ('What is ZenWe?', 'ZenWe is a food delivery app that brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh, India.'),
+      ('Which ZenWe is this?', 'This is the ZenWe food delivery app on Google Play, published by Zenwe Community and Services. It is not connected to other companies, clubs or projects with a similar name.')]
 FAQ = {'@type': 'FAQPage', '@id': URL + 'kunjam-shanmukesh/#questions', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in QA]}
 
@@ -66,11 +67,11 @@ CONTACT = f'''<section class="contact" id="contact"><h2>Talk to ZenWe</h2>
 <p>Orders, shop partnerships or anything else.</p>
 <p class="lines"><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a></p></section>'''
 
-page('', f'ZenWe: food, groceries and campus services | Founder and developer {NAME}',
-     f'ZenWe brings food, groceries and campus services to hostels at SRM University AP and Amrita. Founded and developed by {NAME}. Get the app on Google Play.',
+page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer {NAME}',
+     f'ZenWe is a food delivery app that brings food, groceries and campus services to hostels at SRM University AP and Amrita. Founded and developed by {NAME}. Get the app on Google Play.',
      [SITE, COMPANY, PERSON, APP], f'''<main>
 <section class="hero"><div><h1>Dinner, groceries and a fixed laptop. Brought to your hostel gate.</h1>
-<p>ZenWe is the delivery app for students at SRM University AP and Amrita University.</p>
+<p>ZenWe is the food delivery app for students at SRM University AP and Amrita University.</p>
 <p><a class="btn" href="{PLAY}">Get ZenWe on Google Play</a></p>
 <p class="by">Founded and developed by <a href="@@kunjam-shanmukesh/">{NAME}</a></p></div>
 <img src="@@img/zenwe-logo.webp" width="540" height="740" alt="ZenWe logo: a rider on a red scooter carrying a parcel"></section>
@@ -83,10 +84,10 @@ page('', f'ZenWe: food, groceries and campus services | Founder and developer {N
 {CONTACT}</main>''')
 
 page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
-     f'{NAME} is the founder and developer of ZenWe, the food, grocery and campus services app for SRM University AP and Amrita University.',
+     f'{NAME} is the founder and developer of ZenWe, the food delivery, grocery and campus services app for SRM University AP and Amrita University.',
      [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COMPANY, APP, FAQ], f'''<main class="founder">
 <h1>{NAME}</h1><p class="role">Founder and developer of ZenWe</p>
-<p>{NAME} (also written Shanmukesh Kunjam) founded and developed ZenWe, an app that brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
+<p>{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
 <p>Shanmukesh also builds SV Game Zone, a hub of multiplayer games, and SV Watcher, a Windows app for watching films with friends in other places.</p>
 <ul class="links"><li><a href="{PLAY}">ZenWe on Google Play</a></li><li><a href="https://shanmukesh-developer.github.io/sv-watcher/">SV Watcher</a></li><li><a href="https://github.com/shanmukesh-developer">GitHub</a></li></ul>
 <section class="qa"><h2>About ZenWe</h2>
