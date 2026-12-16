@@ -10,7 +10,7 @@ PERSON = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#person', 'name': N
           'jobTitle': 'Founder and developer of ZenWe',
           'description': NAME + ' is the founder and developer of ZenWe.', 'url': URL + 'kunjam-shanmukesh/', 'worksFor': {'@id': URL + '#company'},
           'sameAs': ['https://github.com/shanmukesh-developer']}
-COMPANY = {'@type': 'Organization', '@id': URL + '#company', 'name': 'ZenWe', 'url': URL, 'logo': URL + 'img/zenwe-icon.png',
+COMPANY = {'@type': 'Organization', '@id': URL + '#company', 'name': 'ZenWe', 'alternateName': 'Zenwe Community and Services', 'url': URL, 'logo': URL + 'img/zenwe-icon.png',
            'description': 'ZenWe delivers food, groceries and campus services to hostels at SRM University AP and Amrita University.',
            'founder': {'@id': URL + 'kunjam-shanmukesh/#person'}, 'email': MAIL, 'telephone': PHONE,
            'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'telephone': PHONE, 'email': MAIL, 'areaServed': 'IN'},
@@ -22,7 +22,8 @@ SITE = {'@type': 'WebSite', '@id': URL + '#site', 'name': 'ZenWe', 'url': URL, '
 # The questions people type, with the answer in plain words (shown on the founder page and given to search engines).
 QA = [('Who is the founder of ZenWe?', f'{NAME} is the founder of ZenWe.'),
       ('Who is the developer of the ZenWe app?', f'{NAME} is the developer of the ZenWe app, as well as its founder.'),
-      ('What is ZenWe?', 'ZenWe is an app that brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh, India.')]
+      ('What is ZenWe?', 'ZenWe is an app that brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh, India.'),
+      ('Which ZenWe is this?', 'This is the ZenWe delivery app on Google Play, published by Zenwe Community and Services. It is not connected to other companies, clubs or projects with a similar name.')]
 FAQ = {'@type': 'FAQPage', '@id': URL + 'kunjam-shanmukesh/#questions', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in QA]}
 
