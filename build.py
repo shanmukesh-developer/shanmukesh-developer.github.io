@@ -10,7 +10,8 @@ PERSON = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#person', 'name': N
           'jobTitle': 'Founder and developer of ZenWe',
           'description': NAME + ' is the founder and developer of ZenWe.', 'url': URL + 'kunjam-shanmukesh/', 'worksFor': {'@id': URL + '#company'},
           'image': URL + 'img/kunjam-shanmukesh-founder-of-zenwe.jpg',
-          'sameAs': ['https://github.com/shanmukesh-developer']}
+          'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'SRM University AP'},
+          'sameAs': ['https://www.linkedin.com/in/kunjam-shanmukesh', 'https://github.com/shanmukesh-developer', 'https://leetcode.com/u/shannu_3000/']}
 COMPANY = {'@type': 'Organization', '@id': URL + '#company', 'name': 'ZenWe', 'alternateName': 'Zenwe Community and Services', 'url': URL, 'logo': URL + 'img/zenwe-icon.png',
            'description': 'ZenWe is a food delivery app. It delivers food, groceries and campus services to hostels at SRM University AP and Amrita University.',
            'founder': {'@id': URL + 'kunjam-shanmukesh/#person'}, 'email': MAIL, 'telephone': PHONE,
@@ -24,6 +25,7 @@ SITE = {'@type': 'WebSite', '@id': URL + '#site', 'name': 'ZenWe', 'url': URL, '
 QA = [('Who is the founder of ZenWe?', f'{NAME} is the founder of ZenWe.'),
       ('Who is the developer of the ZenWe app?', f'{NAME} is the developer of the ZenWe app, as well as its founder.'),
       ('Who made the ZenWe food delivery app?', f'{NAME} founded and developed the ZenWe food delivery app.'),
+      (f'Who is {NAME}?', f'{NAME} is a Computer Science student at SRM University AP who founded and developed ZenWe, and also built SV Game Zone and SV Watcher.'),
       ('What is ZenWe?', 'ZenWe is a food delivery app that brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh, India.'),
       ('Which ZenWe is this?', 'This is the ZenWe food delivery app on Google Play, published by Zenwe Community and Services. It is not connected to other companies, clubs or projects with a similar name.')]
 FAQ = {'@type': 'FAQPage', '@id': URL + 'kunjam-shanmukesh/#questions', 'mainEntity': [
@@ -51,7 +53,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBE04B">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=3">
+<link rel="stylesheet" href="{root}style.css?v=5">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -96,21 +98,37 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <section class="maker">{PORTRAIT} loading="lazy"><div><h2>Made by {NAME}</h2><p>{NAME} is the founder and developer of ZenWe.</p><p><a class="more" href="@@kunjam-shanmukesh/">Meet the founder</a></p></div></section>
 {CONTACT}</main>''')
 
+GIT = 'https://github.com/shanmukesh-developer/'
+# name, what it is, picture, GitHub repository (None = not linked: no public code, or the code must be cleaned first)
+PROJECTS = [('BESTA', 'Restaurant system: QR menu, table orders and kitchen screen.', 'besta-restaurant', 'restaurant-management-software'),
+            ('IPL Auction', 'Bid for players against friends in a live auction room.', 'ipl-auction', 'ipl-aution'),
+            ('Code Practice', 'Write and run Python, JavaScript, C and Java, with lessons.', 'code-practice', 'python-practice-platform'),
+            ('Smart Messenger', 'Office chat that can answer questions from past messages.', 'smart-messenger', None),
+            ('AgriHope', 'Crop prices and government schemes for farmers, made for Smart India Hackathon.', 'agrihope', None),
+            ('Close Chat', 'Private one to one chat in real time.', 'close-chat', None),
+            ('StudyOS', 'Algorithm practice that works offline.', 'studyos', None)]
+def tile(name, what, pic, repo):
+    tag, end = (f'a class="tile" href="{GIT}{repo}"', 'a') if repo else ('div class="tile"', 'div')
+    return f'<{tag}><img loading="lazy" src="@@img/project-{pic}.webp" width="760" height="760" alt=""><span><b>{name}</b>{what}</span></{end}>\n'
+
 page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
      f'{NAME} is the founder and developer of ZenWe, the food delivery, grocery and campus services app for SRM University AP and Amrita University.',
      [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COMPANY, APP, FAQ], f'''<main>
 <section class="founder"><div class="say"><h1>Kunjam <span>Shanmukesh</span></h1><p class="role">Founder and developer of ZenWe</p>
 <p>{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
-<p class="go"><a class="btn" href="{PLAY}">ZenWe on Google Play</a><a class="more" href="https://github.com/shanmukesh-developer">GitHub</a></p></div>
+<p class="go"><a class="btn" href="{PLAY}">ZenWe on Google Play</a><a class="more" href="https://www.linkedin.com/in/kunjam-shanmukesh">LinkedIn</a><a class="more" href="https://github.com/shanmukesh-developer">GitHub</a></p></div>
 {PORTRAIT} fetchpriority="high" class="portrait">
 <img class="rider" src="@@img/zenwe-rider.webp" width="372" height="443" alt="ZenWe rider on a red scooter carrying a parcel"></section>
 
 <section class="app built"><div class="apptext"><h2>ZenWe</h2><p>A food delivery app that also handles groceries, local stalls, repairs, tailoring and laundry. Live on Google Play.</p><p><a class="btn light" href="{PLAY}">Open in Google Play</a></p></div>
 <div class="screens">{screen('biryani', 'Biryani dishes from restaurants in the ZenWe app')}{screen('groceries', 'Groceries in the ZenWe app')}{screen('local-stalls', 'Local stalls in the ZenWe app')}{screen('tech-repairs', 'Repairs, tailoring and laundry in the ZenWe app')}</div></section>
 
-<section class="also"><h2>Also by Shanmukesh</h2>
-<a class="work" href="https://github.com/shanmukesh-developer/houseee-game"><img loading="lazy" src="@@img/sv-game-zone-icon.webp" width="320" height="320" alt="SV Game Zone icon"><span><b>SV Game Zone</b>A hub of multiplayer games for Android.</span></a>
-<a class="work" href="{URL}sv-watcher/"><img loading="lazy" src="@@img/sv-watcher-icon.webp" width="320" height="320" alt="SV Watcher icon"><span><b>SV Watcher</b>A Windows app for watching films with friends in other places.</span></a></section>
+<section class="games"><div class="apptext"><h2>SV Game Zone</h2><p>35 free games, from Tambola, Ludo and Rummy to arcade. Play with friends online and talk on voice chat, in the browser or on Android.</p><p class="go"><a class="btn" href="https://sv-game-zone.onrender.com/">Play in the browser</a><a class="more" href="{GIT}houseee-game">Code on GitHub</a></p></div>
+<div class="cards"><img class="big" loading="lazy" src="@@img/sv-game-zone-rummy.webp" width="1100" height="755" alt="Rummy in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-tambola.webp" width="266" height="355" alt="Tambola in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-ludo.webp" width="267" height="355" alt="Ludo in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-snakes-ladders.webp" width="266" height="355" alt="Snakes and Ladders in SV Game Zone"></div></section>
+
+<section class="also"><h2>More projects</h2><div class="tiles">
+<a class="tile watcher" href="{URL}sv-watcher/"><img loading="lazy" src="@@img/sv-watcher-icon.webp" width="320" height="320" alt="SV Watcher icon"><span><b>SV Watcher</b>Watch films in sync with friends, with voice and chat. Free for Windows.</span></a>
+{''.join(tile(*t) for t in PROJECTS)}</div></section>
 
 <section class="qa"><h2>About ZenWe</h2><div>
 {''.join(f"<h3>{q}</h3><p>{a}</p>" for q, a in QA)}</div></section>
