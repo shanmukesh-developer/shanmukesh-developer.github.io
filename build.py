@@ -36,6 +36,7 @@ def page(path, title, desc, graph, body):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="author" content="{NAME}">
+<meta name="google-site-verification" content="0h2E4zAOoQO-TJFlXkYOx1YymLVFKVcQl1tsAFy2CCo">
 <link rel="canonical" href="{URL}{path}">
 <link rel="icon" type="image/png" href="{root}favicon.png">
 <meta property="og:type" content="website">
@@ -97,3 +98,7 @@ root = pathlib.Path(__file__).parent
 # IndexNow key: lets us tell Bing and other search engines that a page changed. Public by design.
 INDEXNOW = '40f74783ce31357083c0780e7f999d36'
 (root / f'{INDEXNOW}.txt').write_text(INDEXNOW, newline='\n')
+
+# Google Search Console ownership file (kunjamshanmukesh's account). Never remove it.
+GOOGLE = 'google22885a6b17c45b33.html'
+(root / GOOGLE).write_text(f'google-site-verification: {GOOGLE}', newline='\n')
