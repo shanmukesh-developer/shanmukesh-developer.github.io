@@ -1,0 +1,44 @@
+/* ZenWe colours, from the logo: yellow disc, navy wordmark, red scooter. */
+:root { --yellow: #FBE04B; --navy: #12365A; --red: #C8313A; --ink: #1B2733; --soft: #55636F; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: #fff; font: 18px/1.6 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--navy); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+h1, h2 { color: var(--navy); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.015em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+.bar, main > section, footer, .founder { padding-inline: max(20px, calc((100vw - 1080px) / 2)); }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; }
+.brand { font-weight: 800; font-style: italic; font-size: 1.5rem; text-decoration: none; }
+nav { display: flex; gap: 24px; }
+nav a { text-decoration: none; font-weight: 600; padding-block: 8px; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; padding-block: 32px 72px; }
+.hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.7rem); font-weight: 800; }
+.hero p { max-width: 34em; }
+.hero img { width: min(100%, 380px); margin-inline: auto; }
+.btn { display: inline-block; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 10px; margin-top: 8px; }
+.btn:hover { background: #0B2743; }
+.by { color: var(--soft); }
+.shots { background: #FFF8D6; padding-block: 64px; }
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+figure { margin: 0; }
+figure img { border-radius: 18px; border: 1px solid #E9DFAE; }
+figcaption { margin-top: 12px; font-size: 1rem; color: var(--soft); line-height: 1.45; }
+figcaption b { display: block; color: var(--navy); font-size: 1.1rem; }
+.contact { padding-block: 64px; }
+.lines { display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: clamp(1.1rem, 2.6vw, 1.5rem); font-weight: 700; }
+.lines a { overflow-wrap: anywhere; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 20px; background: var(--navy); color: #fff; font-size: 1rem; }
+footer a { color: var(--yellow); }
+.founder { padding-top: 56px; }
+.founder h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 800; }
+.founder > p { max-width: 38em; }
+.founder .role { font-size: 1.4rem; font-weight: 600; color: var(--red); margin-top: 8px; }
+.founder .contact { padding-inline: 0; border-top: 4px solid var(--yellow); margin-top: 56px; padding-top: 40px; }
+.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 16px 48px; }
+  .hero img { width: 220px; order: -1; }
+  .row { grid-template-columns: 1fr 1fr; }
+}
