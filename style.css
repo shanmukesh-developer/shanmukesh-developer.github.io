@@ -37,6 +37,9 @@ footer a { color: var(--yellow); }
 .founder .role { font-size: 1.4rem; font-weight: 600; color: var(--red); margin-top: 8px; }
 .founder .contact { padding-inline: 0; border-top: 4px solid var(--yellow); margin-top: 56px; padding-top: 40px; }
 .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; }
+.qa { margin-top: 56px; max-width: 38em; }
+.qa h3 { color: var(--navy); font-size: 1.15rem; line-height: 1.3; margin: 24px 0 4px; }
+.qa p { margin: 0; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 16px 48px; }
   .hero img { width: 220px; order: -1; }
