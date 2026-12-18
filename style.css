@@ -60,7 +60,8 @@ nav .pill { opacity: 1; background: var(--yellow); color: var(--night); padding:
 .facts b { display: block; font: 800 1.7rem/1.1 Bricolage, sans-serif; color: #fff; letter-spacing: -.02em; }
 
 .table { position: relative; height: 600px; align-self: end; }
-.table > img { position: absolute; animation: float 7s ease-in-out infinite; }
+.table > img { position: absolute; }
+.table .spread { width: 100%; left: 0; bottom: 0; filter: drop-shadow(0 34px 30px rgb(0 0 0 / .5)); }
 .sun { position: absolute; width: 74%; aspect-ratio: 1; left: 14%; top: 8%; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #FFF0A0 0%, var(--yellow) 38%, var(--gold) 100%); box-shadow: 0 0 120px 20px rgb(242 183 5 / .35), inset -18px -24px 60px rgb(190 120 0 / .35); animation: rise 1.2s var(--ease) both; }
 .table .basket { width: 62%; right: 0; bottom: 112px; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .35)); animation-delay: -2s; }
@@ -299,9 +300,7 @@ figure.rise.in img, .tile.rise.in > img { scale: 1; }
 .hero { --p: 0; }
 .hero .say { translate: 0 calc(var(--p) * 90px); opacity: calc(1 - var(--p) * .9); }
 .sun { scale: calc(1 + var(--p) * .35); }
-.table .basket { translate: 0 calc(var(--p) * -70px); }
-.table .juices { translate: 0 calc(var(--p) * -40px); }
-.table .biryani { translate: 0 calc(var(--p) * 30px); }
+.table .spread { translate: 0 calc(var(--p) * 40px); scale: calc(1 - var(--p) * .06); }
 .ticket { translate: 0 calc(var(--p) * -120px); }
 
 /* Desktop cursor */

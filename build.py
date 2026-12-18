@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=11">
+<link rel="stylesheet" href="{root}style.css?v=12">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -101,9 +101,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <p class="go"><a class="btn" href="{PLAY}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.6.8 1 .5l10.7-9.4c.3-.3.3-.7 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Get it on Google Play</a><a class="ghost" href="#order">See what's on</a></p>
 <ul class="facts"><li><b>COD</b>or ZenWe Wallet</li><li><b>3</b>delivery slots a day</li><li><b>2</b>campuses</li></ul></div>
 <div class="table" aria-hidden="false"><span class="sun"></span>
-<img class="basket" src="@@img/cutout-vegetable-basket.webp" width="719" height="691" alt="Basket of fresh vegetables and fruit">
-<img class="juices" src="@@img/cutout-juices.webp" width="638" height="588" alt="Three glasses of fresh juice">
-<img class="biryani" src="@@img/cutout-biryani-roll-parcel.webp" width="791" height="374" alt="Chicken biryani in a copper handi, a roll and a packed parcel"></div></section>
+<img class="spread" src="@@img/zenwe-hero-food-group.webp" width="900" height="805" alt="A ZenWe order: chicken biryani in a copper handi, paneer rolls, fresh juices, a tied parcel, a paper delivery bag and a basket of fresh vegetables" fetchpriority="high"></div></section>
 {STRIP}
 
 <section class="order" id="order"><div class="head rise"><p class="kicker dark">What you can order</p><h2>Everything a hostel room runs on.</h2></div>
