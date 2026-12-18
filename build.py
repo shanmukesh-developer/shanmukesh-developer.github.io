@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=17">
+<link rel="stylesheet" href="{root}style.css?v=18">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=17" defer></script>
+<script src="{root}site.js?v=18" defer></script>
 </body>
 </html>
 '''
@@ -119,7 +119,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <section class="how" id="how"><div class="pin">
 <div class="head rise"><p class="kicker">How it works</p><h2>Three taps. One knock at the gate.</h2><p class="hint" aria-hidden="true">Scroll to ride along</p></div>
 <div class="map">
-<svg class="route" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 -.28"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+<svg class="route" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 -.28"/><feComposite in2="SourceAlpha" operator="in"/></filter><pattern id="asphalt" patternUnits="userSpaceOnUse" width="140" height="140"><image href="@@img/zenwe-ride-asphalt-texture.webp" width="140" height="140"/></pattern></defs>
 <path class="edge"/><path class="kerb"/><path class="track"/><path class="grain"/><path class="lane"/><path class="done"/></svg>
 <span class="place start" aria-hidden="true"><i></i>Kitchen</span><span class="place end" aria-hidden="true"><i></i>Hostel gate</span>
 <ol class="steps">

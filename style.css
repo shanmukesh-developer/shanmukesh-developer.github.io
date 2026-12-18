@@ -567,3 +567,21 @@ html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
 .ride.short .scooter { width: 118px; }
 .ride.short .pin { padding-top: 92px; }
 .ride.short .head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+
+/* ---------- Realistic ride (19 Dec): aerial campus lawn + real asphalt ---------- */
+.ride .map::before { content: ""; position: absolute; inset: -18px -24px; z-index: 0; border-radius: 30px; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 45%, rgb(11 26 44 / .85) 100%), url(img/zenwe-ride-campus-ground-aerial.webp) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), 0 40px 80px -40px rgb(0 0 0 / .8); }
+.ride .route { z-index: 1; }
+.route .edge { stroke: #D9D6CE; filter: drop-shadow(0 10px 10px rgb(0 0 0 / .55)); }
+.route .kerb { stroke: #1B1B1B; opacity: 1; }
+.route .track { stroke: url(#asphalt); }
+.route .grain { opacity: .18; }
+.route .lane { stroke: rgb(245 245 240 / .92); }
+.ride .place { text-shadow: 0 2px 6px rgb(0 0 0 / .9); color: #fff; }
+.ride[data-mode=tall] .map::before { inset: -10px calc(var(--side) * -1); border-radius: 0; }
+.ride .steps li { opacity: 1; color: rgb(255 255 255 / .55); background: rgb(11 26 44 / .88); }
+.ride .steps li b { color: rgb(255 255 255 / .7); }
+.ride .steps li.lit { color: rgb(255 255 255 / .85); }
+.ride .steps li.lit b { color: #fff; }
+.ride[data-mode=tall].arrived .steps li { opacity: .35; }
