@@ -82,6 +82,30 @@
     stackUp();
   }
 
+  // 1d. App tour: scrolling turns the phone and slides the next app screen up inside it.
+  const tour = document.querySelector('.tour');
+  if (tour && !still) {
+    const shots = [...tour.querySelectorAll('.tscreen img')], lis = [...tour.querySelectorAll('.tsteps li')],
+      words = [...tour.querySelectorAll('.tword span')], device = tour.querySelector('.tdevice');
+    const clamp = v => Math.min(1, Math.max(0, v));
+    let mx = 0, my = 0;
+    const play = () => {
+      const r = tour.getBoundingClientRect(), p = clamp(-r.top / (tour.offsetHeight - innerHeight)), t = p * 3.4;
+      const s = shots.map((_, k) => k === 0 ? 1 : clamp((t - (k - 1) - .2) / .8));
+      let step = 0; s.forEach((v, k) => { if (v >= .5) step = k; });
+      shots.forEach((img, k) => { img.style.setProperty('--s', s[k].toFixed(3)); img.style.setProperty('--d', (s[k + 1] || 0).toFixed(3)); });
+      lis.forEach((li, k) => { li.classList.toggle('on', k === step); li.style.setProperty('--f', (k < step || (k === 3 && step === 3) ? 1 : k === step ? clamp(t - k) : 0).toFixed(3)); });
+      words.forEach((w, k) => w.classList.toggle('on', k === step));
+      tour.dataset.step = step;
+      device.style.setProperty('--ry', (Math.sin(p * Math.PI * 2) * -14 + mx * 12).toFixed(2));
+      device.style.setProperty('--rx', (4 - my * 8).toFixed(2));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(play), { passive: true });
+    addEventListener('resize', play);
+    if (finePointer) tour.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; requestAnimationFrame(play); });
+    play();
+  }
+
   // 2. Things fade and rise into place as they scroll in.
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

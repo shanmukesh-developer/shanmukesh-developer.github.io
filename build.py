@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=14">
+<link rel="stylesheet" href="{root}style.css?v=15">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=14" defer></script>
+<script src="{root}site.js?v=15" defer></script>
 </body>
 </html>
 '''
@@ -130,8 +130,11 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <div class="call" aria-hidden="true"><b>ZenWe rider</b>is at your hostel gate<span class="ring"></span></div>
 </div></div></section>
 
-<section class="app"><div class="apptext rise"><p class="kicker">The app</p><h2>One app for both campuses.</h2><p>Restaurants, groceries, stalls and repairs each have their own place. Every order is tracked in the same app.</p><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
-<div class="screens">{PHONES}</div></section>
+<section class="tour" id="app" data-step="0"><div class="tpin">
+<p class="tword" aria-hidden="true"><span>BIRYANI</span><span>GROCERIES</span><span>LOCAL</span><span>SERVICES</span></p>
+<div class="tleft"><p class="kicker">The app</p><h2>One app for both campuses.</h2><ol class="tsteps"><li><b><em>01</em>Restaurants</b><span>Menus from the restaurants around campus, with a photo of every dish.</span></li><li><b><em>02</em>Groceries</b><span>Snacks, fruit, bakery and daily needs, all in one basket.</span></li><li><b><em>03</em>Local stalls</b><span>Small kitchens near campus get their own Local tab.</span></li><li><b><em>04</em>Services</b><span>Repairs, tailoring and laundry, booked like any other order.</span></li></ol><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
+<div class="tstage"><span class="tglow"></span><div class="tdevice"><div class="tscreen"><img loading="lazy" src="@@img/biryani.webp" width="560" height="1218" alt="Biryani dishes from restaurants in the ZenWe app"><img loading="lazy" src="@@img/groceries.webp" width="560" height="1218" alt="Groceries in the ZenWe app"><img loading="lazy" src="@@img/local-stalls.webp" width="560" height="1218" alt="Local stalls in the ZenWe app"><img loading="lazy" src="@@img/tech-repairs.webp" width="560" height="1218" alt="Repairs, tailoring and laundry in the ZenWe app"></div><span class="tisland"></span></div></div>
+</div></section>
 
 <section class="maker"><div class="rise">{portrait()}</div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Made by {NAME}.</h2>
 <p>{NAME} is the founder and developer of ZenWe. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founder</a></p></div></section>
