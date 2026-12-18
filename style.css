@@ -70,7 +70,7 @@ nav .pill { opacity: 1; background: var(--yellow); color: var(--night); padding:
 @keyframes rise { from { transform: translateY(40px) scale(.9); opacity: 0; } }
 .ticket { position: absolute; right: 2%; top: 9%; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 18px; max-width: 270px;
   background: rgb(255 255 255 / .94); color: var(--ink); box-shadow: 0 20px 40px -14px rgb(0 0 0 / .5); font-size: .85rem; line-height: 1.35; animation: rise 1s .9s var(--ease) both; }
-.ticket img { width: 54px; height: auto; flex: none; }
+.ticket img { width: 76px; height: auto; flex: none; }
 .ticket p { margin: 0; color: var(--soft); }
 .ticket b { display: block; color: var(--navy); font-size: .98rem; }
 
@@ -144,7 +144,7 @@ figcaption b { display: block; font: 800 1.75rem/1.1 Bricolage, sans-serif; lett
 .founder h1 em::after { right: 12%; }
 .stage { position: relative; align-self: center; padding-block: 48px; }
 .disc.big { width: min(100%, 520px); margin-inline: auto; animation: rise 1.2s var(--ease) both; }
-.stage .rider { position: absolute; left: 4%; bottom: 36px; width: 150px; filter: drop-shadow(0 18px 16px rgb(0 0 0 / .4)); animation: ride 1.8s .5s cubic-bezier(.16, .8, .3, 1) both; }
+.stage .rider { position: absolute; left: 0; bottom: 30px; width: 220px; filter: drop-shadow(0 18px 16px rgb(0 0 0 / .4)); animation: ride 1.8s .5s cubic-bezier(.16, .8, .3, 1) both; }
 @keyframes ride { from { transform: translateX(-60vw); } }
 .built { padding-block: 110px; }
 
@@ -228,7 +228,7 @@ footer a { color: #fff; }
   .maker { grid-template-columns: 1fr; gap: 36px; padding-block: 84px; }
   .maker .disc { width: min(78vw, 340px); }
   .founder .stage { padding-block: 0 40px; }
-  .stage .rider { width: 110px; bottom: 50px; }
+  .stage .rider { width: 160px; bottom: 40px; }
   .games, .also { padding-block: 84px; }
   .tiles { grid-template-columns: 1fr 1fr; grid-auto-rows: 270px; gap: 12px; }
   .tile:last-child { grid-column: span 2; }
@@ -346,3 +346,65 @@ footer { border-radius: 48px 48px 0 0; margin-top: -48px; position: relative; }
   .phone { transform: translateY(var(--y)) rotate(var(--r)); }
   .menu { transition: none; }
 }
+
+/* ---------- The delivery ride (How it works) ---------- */
+.how .hint { display: none; }
+.how:not(.ride) .route, .how:not(.ride) .place, .how:not(.ride) .scooter, .how:not(.ride) .call { display: none; }
+.how:not(.ride) { padding-bottom: 110px; }
+.how.ride { height: 330vh; padding-block: 0; overflow: clip; }
+.ride .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 108px 0 28px; }
+.ride .head { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 40px; max-width: none; }
+.ride .head .kicker { grid-column: 1 / -1; }
+.ride .head h2 { max-width: 760px; }
+.ride .hint { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: .9rem; font-weight: 700; color: rgb(255 255 255 / .6); transition: opacity .4s; }
+.ride .hint::after { content: ""; width: 2px; height: 22px; border-radius: 2px; background: linear-gradient(var(--yellow), transparent); animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(6px); } }
+.ride.moving .hint { opacity: 0; }
+.ride .map { position: relative; flex: 1; min-height: 0; margin-top: 16px; }
+.route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route .edge { stroke: #E9E6DF; stroke-width: 56; filter: drop-shadow(0 22px 22px rgb(0 0 0 / .45)); }
+.route .track { stroke: #2B2E33; stroke-width: 50; }
+.route .grain { stroke: #000; stroke-width: 50; filter: url(#grain); opacity: .5; }
+.route .lane { stroke: rgb(255 255 255 / .85); stroke-width: 2.5; stroke-dasharray: 26 30; }
+.route .done { stroke: rgb(251 224 75 / .9); stroke-width: 3; stroke-dasharray: 0; translate: 0 0; }
+
+.place { position: absolute; z-index: 2; translate: -50% -50%; display: grid; justify-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .8); white-space: nowrap; }
+.place i { width: 26px; height: 26px; border-radius: 50%; background: var(--night); border: 4px solid var(--yellow); box-shadow: 0 0 0 8px rgb(251 224 75 / .15); }
+.place { padding-top: 46px; } .place i { order: -1; }
+.arrived .place.end i { background: var(--yellow); animation: ping 1.2s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(251 224 75 / .6); } 100% { box-shadow: 0 0 0 22px rgb(251 224 75 / 0); } }
+
+.ride .steps { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
+.ride .steps li { position: absolute; z-index: 5; width: 268px; padding: 18px 20px 20px; opacity: .38; scale: .94; transition: opacity .5s, scale .5s var(--ease), border-color .5s, background .5s; background: rgb(16 38 63 / .92); backdrop-filter: blur(6px); }
+.ride .steps li span { width: 40px; height: 40px; font-size: 1.1rem; margin-bottom: 12px; background: rgb(255 255 255 / .14); color: #fff; box-shadow: none; transition: background .4s, color .4s; }
+.ride .steps li b { font-size: 1.3rem; }
+.ride .steps li.lit { opacity: 1; scale: 1; border-color: rgb(251 224 75 / .55); background: rgb(22 52 85 / .96); }
+.ride .steps li.lit span { background: var(--yellow); color: var(--night); }
+.ride .steps li[data-side=up] { translate: -50% calc(-100% - 44px); }
+.ride .steps li[data-side=down] { translate: -50% 44px; }
+.ride .steps li[data-side=left] { translate: calc(-100% - 34px) -50%; }
+.ride .steps li[data-side=right] { translate: 34px -50%; }
+
+.scooter { position: absolute; left: 0; top: 0; z-index: 4; width: 150px; transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 14px 12px rgb(0 0 0 / .45)); will-change: transform; }
+.call { position: absolute; z-index: 6; width: max-content; max-width: 260px; translate: -100% calc(-100% - 70px); transform-origin: 80% 100%; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 14px 20px 14px 14px; border-radius: 20px; background: #fff; color: var(--soft); font-size: .9rem; line-height: 1.3; box-shadow: 0 24px 50px -16px rgb(0 0 0 / .6);
+  opacity: 0; scale: .85; transition: opacity .4s, translate .5s var(--ease), scale .5s var(--ease); }
+.call b { grid-column: 2; color: var(--navy); font-size: 1rem; }
+.call .ring { grid-row: 1 / span 2; grid-column: 1; order: -1; width: 44px; height: 44px; border-radius: 50%; background: #1FAF5A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.arrived .call { opacity: 1; scale: 1; }
+.arrived .call .ring { animation: ring .9s ease-in-out infinite, ping 1.2s ease-out infinite; }
+@keyframes ring { 0%, 100% { rotate: 0deg; } 20% { rotate: -14deg; } 40% { rotate: 12deg; } 60% { rotate: -8deg; } 80% { rotate: 6deg; } }
+
+.ride[data-mode=tall] .head h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+.ride[data-mode=tall] .pin { padding-top: 92px; }
+.ride[data-mode=tall] .steps li { width: min(44vw, 176px); padding: 12px 14px 14px; font-size: .82rem; line-height: 1.35; }
+.ride[data-mode=tall] .steps li span { width: 30px; height: 30px; font-size: .9rem; margin-bottom: 8px; }
+.ride[data-mode=tall] .steps li b { font-size: 1.05rem; }
+.ride[data-mode=tall] .steps li[data-side=left] { translate: calc(-100% - 22px) -50%; }
+.ride[data-mode=tall] .steps li[data-side=right] { translate: 22px -50%; }
+.ride[data-mode=tall] .scooter { width: 104px; }
+.ride[data-mode=tall] .route .track, .ride[data-mode=tall] .route .grain { stroke-width: 36; }
+.ride[data-mode=tall] .route .edge { stroke-width: 42; }
+.ride[data-mode=tall] .call { left: 50% !important; top: 46% !important; translate: -50% -50%; max-width: 250px; }
+.ride[data-mode=tall].arrived .steps li { opacity: .18; }
+@media (max-width: 1000px) { .how.ride { height: 300vh; } .ride .steps { grid-template-columns: none; } }

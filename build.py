@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=9">
+<link rel="stylesheet" href="{root}style.css?v=10">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=9" defer></script>
+<script src="{root}site.js?v=10" defer></script>
 </body>
 </html>
 '''
@@ -104,7 +104,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <img class="basket" src="@@img/cutout-vegetable-basket.webp" width="719" height="691" alt="Basket of fresh vegetables and fruit">
 <img class="juices" src="@@img/cutout-juices.webp" width="638" height="588" alt="Three glasses of fresh juice">
 <img class="biryani" src="@@img/cutout-biryani-roll-parcel.webp" width="791" height="374" alt="Chicken biryani in a copper handi, a roll and a packed parcel">
-<div class="ticket"><img src="@@img/zenwe-rider.webp" width="372" height="443" alt=""><p><b>Rider at the gate</b>Your rider calls when they arrive.</p></div></div></section>
+<div class="ticket"><img src="@@img/zenwe-rider-photoreal.webp" width="520" height="482" alt=""><p><b>Rider at the gate</b>Your rider calls when they arrive.</p></div></div></section>
 {STRIP}
 
 <section class="order" id="order"><div class="head rise"><p class="kicker dark">What you can order</p><h2>Everything a hostel room runs on.</h2></div>
@@ -115,12 +115,19 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <figure class="rise"><img loading="lazy" src="@@img/photo-laptop-repair.webp" width="1050" height="510" alt="Hands repairing an open laptop"><figcaption><i>04</i><b>Services</b>Laptop and phone repairs, tailoring and laundry.</figcaption></figure>
 </div></section>
 
-<section class="how" id="how"><div class="head rise"><p class="kicker">How it works</p><h2>Three taps. One knock at the gate.</h2></div>
+<section class="how" id="how"><div class="pin">
+<div class="head rise"><p class="kicker">How it works</p><h2>Three taps. One knock at the gate.</h2><p class="hint" aria-hidden="true">Scroll to ride along</p></div>
+<div class="map">
+<svg class="route" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 -.28"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+<path class="edge"/><path class="track"/><path class="grain"/><path class="lane"/><path class="done"/></svg>
+<span class="place start" aria-hidden="true"><i></i>Kitchen</span><span class="place end" aria-hidden="true"><i></i>Hostel gate</span>
 <ol class="steps">
-<li class="rise"><span>1</span><b>Pick</b>Browse restaurants, stalls and shops on your campus.</li>
-<li class="rise"><span>2</span><b>Pay your way</b>Cash on delivery or ZenWe Wallet. No card needed.</li>
-<li class="rise"><span>3</span><b>Meet your rider</b>Track the order live. Your rider calls you at the gate.</li></ol>
-<div class="road" aria-hidden="true"><img src="@@img/zenwe-rider.webp" width="372" height="443" alt=""></div></section>
+<li class="rise" data-at=".2"><span>1</span><b>Pick</b>Browse restaurants, stalls and shops on your campus.</li>
+<li class="rise" data-at=".5"><span>2</span><b>Pay your way</b>Cash on delivery or ZenWe Wallet. No card needed.</li>
+<li class="rise" data-at=".8"><span>3</span><b>Meet your rider</b>Track the order live. Your rider calls you at the gate.</li></ol>
+<img class="scooter" src="@@img/zenwe-rider-photoreal.webp" width="520" height="482" alt="" aria-hidden="true">
+<div class="call" aria-hidden="true"><b>ZenWe rider</b>is at your hostel gate<span class="ring"></span></div>
+</div></div></section>
 
 <section class="app"><div class="apptext rise"><p class="kicker">The app</p><h2>One app for both campuses.</h2><p>Restaurants, groceries, stalls and repairs each have their own place. Every order is tracked in the same app.</p><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
 <div class="screens">{PHONES}</div></section>
@@ -150,7 +157,7 @@ page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
 <p class="lede">{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
 <p class="go"><a class="btn" href="{PLAY}">ZenWe on Google Play</a><a class="ghost" href="https://www.linkedin.com/in/kunjam-shanmukesh">LinkedIn</a><a class="ghost" href="https://github.com/shanmukesh-developer">GitHub</a></p>
 <ul class="facts"><li><b>ZenWe</b>food delivery app</li><li><b>SRM AP</b>Computer Science</li><li><b>9+</b>projects built</li></ul></div>
-<div class="stage">{portrait(' big')}<img class="rider" src="@@img/zenwe-rider.webp" width="372" height="443" alt="ZenWe rider on a red scooter carrying a parcel"></div></section>
+<div class="stage">{portrait(' big')}<img class="rider" src="@@img/zenwe-rider-photoreal.webp" width="520" height="482" alt="ZenWe rider on a red scooter carrying a parcel"></div></section>
 
 <section class="app built"><div class="apptext rise"><p class="kicker">The main work</p><h2>ZenWe</h2><p>A food delivery app that also handles groceries, local stalls, repairs, tailoring and laundry. Live on Google Play.</p><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
 <div class="screens">{PHONES}</div></section>

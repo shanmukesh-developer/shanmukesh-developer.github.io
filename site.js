@@ -74,9 +74,67 @@
   addEventListener('resize', onScroll);
   onScroll();
 
+  // 5. The delivery ride: scrolling through "How it works" draws the road and drives the scooter
+  //    from the kitchen to the hostel gate. Each step lights up as the scooter passes it.
+  const how = document.querySelector('.how'), map = how && how.querySelector('.map');
+  if (map && !still) {
+    how.classList.add('ride');
+    const svg = map.querySelector('.route'), paths = svg.querySelectorAll('path'), done = svg.querySelector('.done');
+    const scooter = map.querySelector('.scooter'), stops = [...map.querySelectorAll('.steps li')];
+    const startPin = map.querySelector('.place.start'), endPin = map.querySelector('.place.end');
+    const call = map.querySelector('.call');
+    stops.forEach(li => li.classList.remove('rise'));
+    const SHAPES = {
+      wide: ['0 0 1200 460', 'M70 380 C 260 380, 300 130, 470 150 S 690 390, 860 330 S 1030 100, 1130 90'],
+      tall: ['0 0 360 760', 'M60 40 C 330 60, 330 200, 180 260 S 30 440, 180 500 S 330 680, 300 720'],
+    };
+    let mode = '', len = 0, last = -1;
+    const pt = f => {
+      const q = done.getPointAtLength(Math.max(0, Math.min(1, f)) * len);
+      const s = new DOMPoint(q.x, q.y).matrixTransform(svg.getScreenCTM()), r = map.getBoundingClientRect();
+      return { x: s.x - r.left, y: s.y - r.top };
+    };
+    const put = (el, f) => { const q = pt(f); el.style.left = q.x + 'px'; el.style.top = q.y + 'px'; return q; };
+    function layout() {
+      const m = map.clientWidth < 700 ? 'tall' : 'wide';
+      if (m !== mode) {
+        mode = m; how.dataset.mode = m;
+        svg.setAttribute('viewBox', SHAPES[m][0]);
+        paths.forEach(path => path.setAttribute('d', SHAPES[m][1]));
+        len = done.getTotalLength(); done.style.strokeDasharray = len;
+      }
+      put(startPin, 0); put(endPin, 1); put(call, 1);
+      const w = map.clientWidth, h = map.clientHeight;
+      stops.forEach(li => {
+        const q = put(li, +li.dataset.at);
+        li.dataset.side = m === 'tall' ? (q.x > w / 2 ? 'left' : 'right') : (q.y > h / 2 ? 'up' : 'down');
+      });
+      last = -1; ride();
+    }
+    function ride() {
+      const r = how.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      if (Math.abs(p - last) < .0005) return;
+      last = p;
+      done.style.strokeDashoffset = len * (1 - p);
+      const a = pt(p), b = p > .99 ? a : pt(p + .004), a0 = p > .99 ? pt(p - .004) : a;
+      const dx = b.x - a0.x, dy = b.y - a0.y, back = dx < -.01;
+      let ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      if (back) ang += 180;
+      ang = mode === 'tall' ? 0 : Math.max(-28, Math.min(28, ((ang + 540) % 360) - 180));
+      scooter.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${ang}deg) scaleX(${back ? -1 : 1}) translate(-50%, -94%)`;
+      stops.forEach(li => li.classList.toggle('lit', p >= +li.dataset.at - .03));
+      how.classList.toggle('moving', p > .02);
+      how.classList.toggle('arrived', p > .97);
+    }
+    addEventListener('scroll', () => requestAnimationFrame(ride), { passive: true });
+    new ResizeObserver(layout).observe(map);
+    layout();
+  }
+
   if (still || !finePointer) return;
 
-  // 5. Desktop only: a soft yellow cursor that grows over things you can open, and buttons that lean towards it.
+  // 6. Desktop only: a soft yellow cursor that grows over things you can open, and buttons that lean towards it.
   const cur = document.querySelector('.cursor'), label = cur && cur.querySelector('span');
   if (cur) {
     root.classList.add('has-cursor');
