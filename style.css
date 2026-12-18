@@ -438,8 +438,8 @@ html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
 .sun { margin-left: calc(var(--mx) * 18px); margin-top: calc(var(--my) * 12px); }
 
 /* text ring that turns around the sun */
-.ring { position: absolute; width: 92%; left: 4%; top: -2%; aspect-ratio: 1; z-index: 0; overflow: visible; animation: spin 38s linear infinite, fadein2 1s calc(var(--start) + .4s) both; pointer-events: none; }
-.ring text { font: 700 8.2px DM Sans, sans-serif; letter-spacing: .32em; fill: rgb(255 255 255 / .55); }
+.textring { position: absolute; width: 92%; left: 4%; top: -2%; aspect-ratio: 1; z-index: 0; overflow: visible; animation: spin 38s linear infinite, fadein2 1s calc(var(--start) + .4s) both; pointer-events: none; }
+.textring text { font: 700 8.2px DM Sans, sans-serif; letter-spacing: .32em; fill: rgb(255 255 255 / .55); }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes fadein2 { from { opacity: 0; } }
 
@@ -450,8 +450,8 @@ html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
   color: var(--night); font-weight: 700; font-size: .85rem; box-shadow: 0 14px 28px -10px rgb(0 0 0 / .55); will-change: transform; }
 .orbit li i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 -3px 5px rgb(0 0 0 / .25); }
 .table .spread { z-index: 2; }
-@media (max-width: 620px) { .orbit li { font-size: .72rem; padding: 6px 11px 6px 6px; } .orbit li i { width: 12px; height: 12px; } .ring text { font-size: 9px; } }
-@media (prefers-reduced-motion: reduce) { .ring { animation: none; } .table .spread { animation: none; } .orbit li { display: none; } }
+@media (max-width: 620px) { .orbit li { font-size: .72rem; padding: 6px 11px 6px 6px; } .orbit li i { width: 12px; height: 12px; } .textring text { font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .textring { animation: none; } .table .spread { animation: none; } .orbit li { display: none; } }
 
 /* ---------- What you can order: stacking cards (19 Dec) ---------- */
 .stack { margin-top: 48px; display: grid; gap: 28px; padding-bottom: 40px; }
@@ -530,3 +530,40 @@ html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
   .tisland { top: 15px; height: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .tour { height: auto; } .tpin { position: relative; height: auto; padding-block: 90px; } .tsteps li { opacity: 1; } .tsteps span { grid-template-rows: 1fr; } }
+
+/* ---------- Ride details (19 Dec): kerbs, stop pins, phone lane ---------- */
+.route .kerb { stroke: #C4302B; stroke-width: 56; stroke-dasharray: 12 12; opacity: .9; }
+.pin-stop { position: absolute; z-index: 3; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 .85rem/1 Bricolage, sans-serif; color: rgb(255 255 255 / .7); background: #1C2430; border: 2.5px solid rgb(255 255 255 / .35);
+  box-shadow: 0 6px 14px rgb(0 0 0 / .45); transition: background .4s, color .4s, border-color .4s, scale .4s var(--ease); pointer-events: none; }
+.pin-stop.lit { background: var(--yellow); color: var(--night); border-color: #fff; scale: 1.12; }
+.pin-stop.lit::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--yellow); opacity: 0; animation: ping 1.4s ease-out 1; }
+
+.ride[data-mode=tall] .route .edge { stroke-width: 58; }
+.ride[data-mode=tall] .route .kerb { stroke-width: 58; stroke-dasharray: 12 12; }
+.ride[data-mode=tall] .route .track, .ride[data-mode=tall] .route .grain { stroke-width: 46; }
+.ride[data-mode=tall] .route .lane { stroke-dasharray: 16 20; stroke-width: 2; }
+.ride[data-mode=tall] .pin-stop { width: 24px; height: 24px; font-size: .72rem; border-width: 2px; }
+.ride[data-mode=tall] .steps li[data-side=lane] { translate: 0 -50%; width: auto; padding: 14px 16px; }
+.ride[data-mode=tall] .steps li[data-side=lane]::before { content: ""; position: absolute; right: 100%; top: 50%; width: calc(var(--reach) - 14px); height: 0; border-top: 2px dashed rgb(255 255 255 / .25); transition: border-color .4s; }
+.ride[data-mode=tall] .steps li.lit[data-side=lane]::before { border-top-color: var(--yellow); }
+.ride[data-mode=tall] .place { padding-top: 0; grid-auto-flow: column; align-items: center; gap: 12px; translate: -13px -50%; }
+.ride[data-mode=tall] .place i { width: 22px; height: 22px; border-width: 3px; box-shadow: 0 0 0 6px rgb(251 224 75 / .15); }
+.ride[data-mode=tall] .place.start { translate: -11px -50%; }
+.ride[data-mode=tall] .place.end { translate: -11px -50%; }
+.ride[data-mode=tall] .scooter { width: 74px; z-index: 4; }
+.ride[data-mode=tall] .map { margin-top: 22px; }
+.ride[data-mode=tall] .steps li span { display: none; }
+.ride[data-mode=tall] .steps li { font-size: 0; transition: opacity .5s, scale .5s var(--ease), border-color .5s, background .5s, font-size .3s; }
+.ride[data-mode=tall] .steps li b { font-size: 1.05rem; display: block; }
+.ride[data-mode=tall] .steps li.now { font-size: .84rem; }
+.ride[data-mode=tall] .steps li.now b { margin-bottom: 4px; }
+.ride[data-mode=tall] .call { width: min(260px, 78vw); max-width: none; }
+.ride[data-mode=tall] .place.end { gap: 52px; }
+.ride.short .steps li { font-size: 0; padding: 12px 16px; width: 240px; }
+.ride.short .steps li span { width: 28px; height: 28px; font-size: .85rem; margin-bottom: 6px; }
+.ride.short .steps li b { font-size: 1.1rem; display: block; }
+.ride.short .steps li.now { font-size: .86rem; }
+.ride.short .scooter { width: 118px; }
+.ride.short .pin { padding-top: 92px; }
+.ride.short .head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); }

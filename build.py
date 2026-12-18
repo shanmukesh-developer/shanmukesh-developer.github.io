@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=15">
+<link rel="stylesheet" href="{root}style.css?v=17">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=15" defer></script>
+<script src="{root}site.js?v=17" defer></script>
 </body>
 </html>
 '''
@@ -103,7 +103,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <p class="go"><a class="btn" href="{PLAY}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.6.8 1 .5l10.7-9.4c.3-.3.3-.7 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Get it on Google Play</a><a class="ghost" href="#order">See what's on</a></p>
 <ul class="facts"><li><b>COD</b>or ZenWe Wallet</li><li><b>3</b>delivery slots a day</li><li><b>2</b>campuses</li></ul></div>
 <div class="table" aria-hidden="false"><span class="sun"></span>
-<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringpath" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#ringpath">HOT FOOD &#183; HOSTEL GATE &#183; SRM AP &#183; AMRITA &#183; ZENWE &#183; ORDER IN 3 TAPS &#183; </textPath></text></svg>
+<svg class="textring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringpath" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#ringpath">HOT FOOD &#183; HOSTEL GATE &#183; SRM AP &#183; AMRITA &#183; ZENWE &#183; ORDER IN 3 TAPS &#183; </textPath></text></svg>
 <ul class="orbit" aria-hidden="true"><li><i style="background:#E8A13A"></i>Biryani</li><li><i style="background:#D9472B"></i>Cool drinks</li><li><i style="background:#5FA83B"></i>Fresh veggies</li><li><i style="background:#C98B4A"></i>Rolls</li><li><i style="background:#F2B705"></i>Bakery</li></ul>
 <img class="spread" src="@@img/zenwe-hero-food-group.webp" width="900" height="805" alt="A ZenWe order: chicken biryani in a copper handi, paneer rolls, fresh juices, a tied parcel, a paper delivery bag and a basket of fresh vegetables" fetchpriority="high"></div></section>
 {STRIP}
@@ -120,7 +120,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <div class="head rise"><p class="kicker">How it works</p><h2>Three taps. One knock at the gate.</h2><p class="hint" aria-hidden="true">Scroll to ride along</p></div>
 <div class="map">
 <svg class="route" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 -.28"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
-<path class="edge"/><path class="track"/><path class="grain"/><path class="lane"/><path class="done"/></svg>
+<path class="edge"/><path class="kerb"/><path class="track"/><path class="grain"/><path class="lane"/><path class="done"/></svg>
 <span class="place start" aria-hidden="true"><i></i>Kitchen</span><span class="place end" aria-hidden="true"><i></i>Hostel gate</span>
 <ol class="steps">
 <li class="rise" data-at=".2"><span>1</span><b>Pick</b>Browse restaurants, stalls and shops on your campus.</li>

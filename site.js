@@ -161,9 +161,11 @@
     const startPin = map.querySelector('.place.start'), endPin = map.querySelector('.place.end');
     const call = map.querySelector('.call');
     stops.forEach(li => li.classList.remove('rise'));
+    // a numbered pin on the road at every stop
+    const pins = stops.map((li, k) => { const s = document.createElement('span'); s.className = 'pin-stop'; s.textContent = k + 1; s.setAttribute('aria-hidden', 'true'); map.append(s); return s; });
     const SHAPES = {
       wide: ['0 0 1200 460', 'M70 380 C 260 380, 300 130, 470 150 S 690 390, 860 330 S 1030 100, 1130 90'],
-      tall: ['0 0 360 760', 'M60 40 C 330 60, 330 200, 180 260 S 30 440, 180 500 S 330 680, 300 720'],
+      tall: ['0 0 150 760', 'M75 30 C 132 110, 18 200, 75 290 S 132 470, 75 560 S 18 690, 75 730'],
     };
     let mode = '', len = 0, last = -1;
     const pt = f => {
@@ -177,14 +179,27 @@
       if (m !== mode) {
         mode = m; how.dataset.mode = m;
         svg.setAttribute('viewBox', SHAPES[m][0]);
+        svg.setAttribute('preserveAspectRatio', m === 'tall' ? 'xMinYMid meet' : 'xMidYMid meet');
         paths.forEach(path => path.setAttribute('d', SHAPES[m][1]));
         len = done.getTotalLength(); done.style.strokeDasharray = len;
       }
+      how.classList.toggle('short', m === 'wide' && innerHeight < 860);
       put(startPin, 0); put(endPin, 1); put(call, 1);
       const w = map.clientWidth, h = map.clientHeight;
-      stops.forEach(li => {
+      // in tall mode the road keeps a lane of its own on the left; the cards line up beside it
+      const lane = svg.getBoundingClientRect().left - map.getBoundingClientRect().left + svg.viewBox.baseVal.width * svg.getScreenCTM().a;
+      stops.forEach((li, k) => {
         const q = put(li, +li.dataset.at);
-        li.dataset.side = m === 'tall' ? (q.x > w / 2 ? 'left' : 'right') : (q.y > h / 2 ? 'up' : 'down');
+        put(pins[k], +li.dataset.at);
+        if (m === 'tall') {
+          li.dataset.side = 'lane';
+          li.style.left = (lane + 18) + 'px';
+          li.style.width = Math.max(160, w - lane - 18) + 'px';
+          li.style.setProperty('--reach', (lane + 18 - q.x) + 'px');
+        } else {
+          li.style.width = '';
+          li.dataset.side = k === 0 ? 'up' : 'down';
+        }
       });
       last = -1; ride();
     }
@@ -200,7 +215,8 @@
       if (back) ang += 180;
       ang = mode === 'tall' ? 0 : Math.max(-28, Math.min(28, ((ang + 540) % 360) - 180));
       scooter.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${ang}deg) scaleX(${back ? -1 : 1}) translate(-50%, -94%)`;
-      stops.forEach(li => li.classList.toggle('lit', p >= +li.dataset.at - .03));
+      stops.forEach((li, k) => { const on = p >= +li.dataset.at - .03; li.classList.toggle('lit', on); pins[k].classList.toggle('lit', on); });
+      let now = 0; stops.forEach((li, k) => { if (li.classList.contains('lit')) now = k; }); stops.forEach((li, k) => li.classList.toggle('now', k === now));
       how.classList.toggle('moving', p > .02);
       how.classList.toggle('arrived', p > .97);
     }
