@@ -585,3 +585,28 @@ html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
 .ride .steps li.lit { color: rgb(255 255 255 / .85); }
 .ride .steps li.lit b { color: #fff; }
 .ride[data-mode=tall].arrived .steps li { opacity: .35; }
+
+/* ---------- Where we deliver: two campus panels (19 Dec) ---------- */
+.campuses { padding-block: 110px 90px; }
+.panels { display: flex; gap: 16px; height: min(72vh, 600px); margin-top: 44px; }
+.panel { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 30px; isolation: isolate; color: #fff; background: var(--night);
+  box-shadow: 0 40px 60px -40px rgb(11 26 44 / .7); transition: flex .9s var(--ease), opacity 1s var(--ease), transform 1s var(--ease); }
+.panels:hover .panel { flex: .75; }
+.panels .panel:hover { flex: 1.5; }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; scale: 1.08; transition: scale 1.4s var(--ease), filter 1s; filter: saturate(.95) brightness(.92); }
+.panel:hover img { scale: 1; filter: saturate(1.1) brightness(1); }
+.panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(11 26 44 / 0) 40%, rgb(11 26 44 / .88) 100%); }
+.ptext { position: absolute; left: 30px; right: 30px; bottom: 28px; }
+.pnum { display: inline-block; margin-bottom: 10px; padding: 5px 12px; border-radius: 99px; background: var(--yellow); color: var(--night); font-weight: 800; font-size: .8rem; }
+.panel h3 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 3.2rem)/1 Bricolage, sans-serif; letter-spacing: -.03em; white-space: nowrap; text-shadow: 0 4px 20px rgb(0 0 0 / .4); }
+.panel p { margin: 8px 0 0; color: rgb(255 255 255 / .8); font-weight: 700; letter-spacing: .04em; }
+.credit { margin: 18px 0 0; font-size: .78rem; color: var(--soft); max-width: 70em; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 1000px) {
+  .campuses { padding-block: 84px 64px; }
+  .panels { flex-direction: column; height: auto; gap: 12px; }
+  .panel { flex: none; aspect-ratio: 4 / 3; }
+  .panels:hover .panel, .panels .panel:hover { flex: none; }
+  .panel h3 { white-space: normal; }
+  .ptext { left: 20px; right: 20px; bottom: 20px; }
+}

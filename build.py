@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=18">
+<link rel="stylesheet" href="{root}style.css?v=19">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -129,6 +129,13 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <img class="scooter" src="@@img/zenwe-rider-photoreal.webp" width="520" height="482" alt="" aria-hidden="true">
 <div class="call" aria-hidden="true"><b>ZenWe rider</b>is at your hostel gate<span class="ring"></span></div>
 </div></div></section>
+
+<section class="campuses" id="campuses"><div class="head rise"><p class="kicker dark">Where we deliver</p><h2>Two campuses. Every hostel gate.</h2></div>
+<div class="panels">
+<article class="panel rise"><img loading="lazy" src="@@img/campus-srm-ap-plaza-beside-hostels-commons.webp" width="1400" height="1153" alt="SRM University AP: academic block and garden plaza beside the hostels"><div class="ptext"><span class="pnum">01</span><h3>SRM University AP</h3><p>Amaravati, Andhra Pradesh</p></div></article>
+<article class="panel rise"><img loading="lazy" src="@@img/campus-amrita-ap-commons.webp" width="820" height="600" alt="Amrita University campus buildings in Amaravati"><div class="ptext"><span class="pnum">02</span><h3>Amrita University AP</h3><p>Amaravati, Andhra Pradesh</p></div></article>
+</div>
+<p class="credit">Campus photos: <a href="https://commons.wikimedia.org/wiki/File:A_view_of_a_block_from_Plaza_beside_Hostels_in_SRM_Amaravati.jpg">IM3847</a> and <a href="https://commons.wikimedia.org/wiki/File:Amrita_university,_AP.jpg">Eriac</a> on Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped. ZenWe is an independent, student-built service and is not run by either university.</p></section>
 
 <section class="tour" id="app" data-step="0"><div class="tpin">
 <p class="tword" aria-hidden="true"><span>BIRYANI</span><span>GROCERIES</span><span>LOCAL</span><span>SERVICES</span></p>
