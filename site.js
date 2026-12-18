@@ -29,12 +29,46 @@
   }
   if (!still) document.querySelectorAll('h1, main h2').forEach(splitWords);
 
+  // 1b. Opening: the intro curtain plays once per visit, then the hero comes alive.
+  const intro = document.querySelector('.intro.show');
+  if (intro) {
+    try { sessionStorage.setItem('zwIntro', '1'); } catch (e) {}
+    setTimeout(() => intro.remove(), 2600);
+  }
+  const table = document.querySelector('.hero .table');
+  const chips = table ? [...table.querySelectorAll('.orbit li')] : [];
+  if (table && chips.length && !still) {
+    const t0 = performance.now();
+    const spin = now => {
+      const w = table.clientWidth, h = table.clientHeight, t = (now - t0) / 1000;
+      chips.forEach((li, k) => {
+        const a = t * 0.22 + k * (Math.PI * 2 / chips.length);
+        const rx = innerWidth < 700 ? 0.36 : 0.5, x = w / 2 + Math.cos(a) * w * rx, y = h * 0.56 + Math.sin(a) * h * 0.34;
+        const front = Math.sin(a), s = 0.82 + (front + 1) * 0.12;
+        li.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s.toFixed(3)})`;
+        li.style.zIndex = front > 0 ? 3 : 1;
+        li.style.opacity = (0.7 + (front + 1) * 0.15).toFixed(2);
+      });
+      requestAnimationFrame(spin);
+    };
+    requestAnimationFrame(spin);
+  }
+  if (table && finePointer && !still) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      table.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      table.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', () => { table.style.setProperty('--mx', 0); table.style.setProperty('--my', 0); });
+  }
+
   // 2. Things fade and rise into place as they scroll in.
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.rise, main h2.split, figure, .phone').forEach(el => io.observe(el));
-  setTimeout(() => document.querySelectorAll('h1.split').forEach(h => h.classList.add('in')), 60);
+  setTimeout(() => document.querySelectorAll('h1.split').forEach(h => h.classList.add('in')), root.classList.contains('intro-on') ? 1500 : 60);
 
   // 3. Menu for phones: full screen, big words.
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');

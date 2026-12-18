@@ -407,3 +407,48 @@ footer { border-radius: 48px 48px 0 0; margin-top: -48px; position: relative; }
 .ride[data-mode=tall] .call { left: 50% !important; top: 46% !important; translate: -50% -50%; max-width: 250px; }
 .ride[data-mode=tall].arrived .steps li { opacity: .18; }
 @media (max-width: 1000px) { .how.ride { height: 300vh; } .ride .steps { grid-template-columns: none; } }
+
+/* ---------- Opening: intro curtain + living hero (19 Dec) ---------- */
+:root { --start: 0s; }
+html.intro-on { --start: 1.55s; }
+.intro { display: none; }
+.intro.show { display: grid; place-items: center; align-content: center; position: fixed; inset: 0; z-index: 200; background: var(--night); color: #fff; overflow: hidden;
+  animation: curtain .9s calc(var(--start) - .1s) cubic-bezier(.76,0,.24,1) forwards; }
+@keyframes curtain { to { clip-path: inset(0 0 100% 0); } }
+.intro.show { clip-path: inset(0 0 0 0); }
+.isun { position: absolute; width: 150vmax; aspect-ratio: 1; border-radius: 50%; left: 50%; top: 50%; translate: -50% -50%;
+  background: radial-gradient(circle at 40% 35%, #FFF0A0 0%, var(--yellow) 30%, var(--gold) 70%); scale: 0; animation: isun 1.25s .1s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes isun { 0% { scale: 0; } 55% { scale: .1; } 100% { scale: 1; } }
+.iword { position: relative; display: flex; margin: 0; font: 800 clamp(3.4rem, 13vw, 9rem)/1 Bricolage, sans-serif; letter-spacing: -.04em; color: var(--night); overflow: hidden; padding-bottom: .08em; }
+.iword span { display: inline-block; translate: 0 110%; animation: iletter .7s cubic-bezier(.2,.8,.2,1) forwards; }
+.iword span:nth-child(1) { animation-delay: .55s; } .iword span:nth-child(2) { animation-delay: .61s; } .iword span:nth-child(3) { animation-delay: .67s; }
+.iword span:nth-child(4) { animation-delay: .73s; color: var(--red); } .iword span:nth-child(5) { animation-delay: .79s; }
+@keyframes iletter { to { translate: 0 0; } }
+.iline { position: relative; margin: 6px 0 0; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; color: var(--night); opacity: 0; animation: fadein .5s .95s forwards; }
+@keyframes fadein { to { opacity: .75; } }
+html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
+.sun { animation-delay: var(--start); }
+
+/* the order lands on the table */
+.table .spread { animation: land 1.1s calc(var(--start) + .25s) cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes land { from { opacity: 0; transform: translateY(-90px) scale(.86) rotate(-3deg); } }
+.table { --mx: 0; --my: 0; perspective: 900px; }
+.table .spread { transform-origin: 50% 90%; rotate: x calc(var(--my) * -6deg); }
+.table .spread { margin-left: calc(var(--mx) * -14px); }
+.sun { margin-left: calc(var(--mx) * 18px); margin-top: calc(var(--my) * 12px); }
+
+/* text ring that turns around the sun */
+.ring { position: absolute; width: 92%; left: 4%; top: -2%; aspect-ratio: 1; z-index: 0; overflow: visible; animation: spin 38s linear infinite, fadein2 1s calc(var(--start) + .4s) both; pointer-events: none; }
+.ring text { font: 700 8.2px DM Sans, sans-serif; letter-spacing: .32em; fill: rgb(255 255 255 / .55); }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes fadein2 { from { opacity: 0; } }
+
+/* menu chips in orbit around the order */
+.orbit { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; animation: fadein2 .8s calc(var(--start) + .9s) both; }
+.orbit li { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 99px; white-space: nowrap;
+  background: rgb(255 255 255 / .95); border: 0;
+  color: var(--night); font-weight: 700; font-size: .85rem; box-shadow: 0 14px 28px -10px rgb(0 0 0 / .55); will-change: transform; }
+.orbit li i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 -3px 5px rgb(0 0 0 / .25); }
+.table .spread { z-index: 2; }
+@media (max-width: 620px) { .orbit li { font-size: .72rem; padding: 6px 11px 6px 6px; } .orbit li i { width: 12px; height: 12px; } .ring text { font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } .table .spread { animation: none; } .orbit li { display: none; } }
