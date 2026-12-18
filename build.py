@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=10">
+<link rel="stylesheet" href="{root}style.css?v=11">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=10" defer></script>
+<script src="{root}site.js?v=11" defer></script>
 </body>
 </html>
 '''
@@ -103,8 +103,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <div class="table" aria-hidden="false"><span class="sun"></span>
 <img class="basket" src="@@img/cutout-vegetable-basket.webp" width="719" height="691" alt="Basket of fresh vegetables and fruit">
 <img class="juices" src="@@img/cutout-juices.webp" width="638" height="588" alt="Three glasses of fresh juice">
-<img class="biryani" src="@@img/cutout-biryani-roll-parcel.webp" width="791" height="374" alt="Chicken biryani in a copper handi, a roll and a packed parcel">
-<div class="ticket"><img src="@@img/zenwe-rider-photoreal.webp" width="520" height="482" alt=""><p><b>Rider at the gate</b>Your rider calls when they arrive.</p></div></div></section>
+<img class="biryani" src="@@img/cutout-biryani-roll-parcel.webp" width="791" height="374" alt="Chicken biryani in a copper handi, a roll and a packed parcel"></div></section>
 {STRIP}
 
 <section class="order" id="order"><div class="head rise"><p class="kicker dark">What you can order</p><h2>Everything a hostel room runs on.</h2></div>
