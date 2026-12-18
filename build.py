@@ -54,20 +54,22 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=6">
+<link rel="stylesheet" href="{root}style.css?v=9">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
-<body>
+<body class="js-off">
+<script>document.body.className = '';</script>
+<div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"><span></span></div>
 <header class="bar"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
-<nav><a href="{home}#order">Order</a><a href="{home}#how">How it works</a><a href="{root}kunjam-shanmukesh/">Founder</a><a class="pill" href="{PLAY}">Get the app</a></nav></header>
+<nav><a href="{home}#order">Order</a><a href="{home}#how">How it works</a><a href="{root}kunjam-shanmukesh/">Founder</a><a class="pill" href="{PLAY}">Get the app</a></nav>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button></header>
+<div class="menu" id="menu" hidden><nav><a href="{home}#order"><i>01</i>Order</a><a href="{home}#how"><i>02</i>How it works</a><a href="{root}kunjam-shanmukesh/"><i>03</i>Founder</a><a href="{home}#contact"><i>04</i>Contact</a></nav>
+<a class="btn" href="{PLAY}">Get ZenWe on Google Play</a></div>
 {body.replace('@@', root)}
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script>
-const io = new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}), {{ threshold: .18 }});
-document.querySelectorAll('.rise').forEach(el => io.observe(el));
-</script>
+<script src="{root}site.js?v=9" defer></script>
 </body>
 </html>
 '''
@@ -77,7 +79,7 @@ document.querySelectorAll('.rise').forEach(el => io.observe(el));
 
 CONTACT = f'''<section class="contact" id="contact"><div class="rise"><p class="kicker dark">Talk to us</p><h2>Hungry, or want your shop on ZenWe?</h2>
 <p>Orders, shop partnerships, riders or anything else. A real person answers.</p></div>
-<div class="lines rise"><a href="tel:{PHONE}"><small>Call or WhatsApp</small>{PHONE_TEXT}</a><a href="mailto:{MAIL}"><small>Email</small>{MAIL}</a></div></section>'''
+<div class="lines rise"><a href="tel:{PHONE}"><small>Call or WhatsApp</small>{PHONE_TEXT}</a><a href="mailto:{MAIL}"><small>Email</small>{MAIL.replace("@", "@<wbr>")}</a></div></section>'''
 
 PHOTO = '@@img/kunjam-shanmukesh-founder-portrait-cutout.webp'
 def portrait(extra=''):
