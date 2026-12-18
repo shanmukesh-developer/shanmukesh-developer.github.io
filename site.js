@@ -27,7 +27,7 @@
     walk(el);
     el.classList.add('split');
   }
-  if (!still) document.querySelectorAll('h1, main h2').forEach(splitWords);
+  if (!still) document.querySelectorAll('h1:not(.jh), main h2:not(.jh)').forEach(splitWords);
 
   // 1b. Opening: the intro curtain plays once per visit, then the hero comes alive.
   const intro = document.querySelector('.intro.show');
@@ -35,7 +35,7 @@
     try { sessionStorage.setItem('zwIntro', '1'); } catch (e) {}
     setTimeout(() => intro.remove(), 2600);
   }
-  const table = document.querySelector('.hero .table');
+  const table = document.querySelector('.hero .table, .hero .stage');
   const chips = table ? [...table.querySelectorAll('.orbit li')] : [];
   if (table && chips.length && !still) {
     const t0 = performance.now();
@@ -43,7 +43,7 @@
       const w = table.clientWidth, h = table.clientHeight, t = (now - t0) / 1000;
       chips.forEach((li, k) => {
         const a = t * 0.22 + k * (Math.PI * 2 / chips.length);
-        const rx = innerWidth < 700 ? 0.36 : 0.5, x = w / 2 + Math.cos(a) * w * rx, y = h * 0.56 + Math.sin(a) * h * 0.34;
+        const o = table.querySelector('.orbit').dataset, rx = innerWidth < 700 ? (+o.rxs || 0.36) : (+o.rx || 0.5), x = w / 2 + Math.cos(a) * w * rx, y = h * (+o.cy || 0.56) + Math.sin(a) * h * (+o.ry || 0.34);
         const front = Math.sin(a), s = 0.82 + (front + 1) * 0.12;
         li.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s.toFixed(3)})`;
         li.style.zIndex = front > 0 ? 3 : 1;
@@ -61,6 +61,108 @@
       table.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
     });
     hero.addEventListener('pointerleave', () => { table.style.setProperty('--mx', 0); table.style.setProperty('--my', 0); });
+  }
+
+  // 1e. Founder page: projects slide sideways while the page scrolls down.
+  const hs = document.querySelector('.hscroll');
+  if (hs && !still && innerWidth > 1000) {
+    const track = hs.querySelector('.htrack'), bar = hs.querySelector('.hbar i'), count = hs.querySelector('.hcount b'), tiles = [...track.children];
+    hs.classList.add('on');
+    const size = () => { hs.style.height = (track.scrollWidth - track.parentElement.clientWidth + innerHeight + 160) + 'px'; move(); };
+    const move = () => {
+      const r = hs.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (hs.offsetHeight - innerHeight)));
+      track.style.transform = `translateX(${(-p * (track.scrollWidth - track.parentElement.clientWidth + parseFloat(getComputedStyle(track.parentElement).paddingRight) * 2)).toFixed(1)}px)`;
+      bar.style.transform = `scaleX(${p.toFixed(3)})`;
+      const k = Math.min(tiles.length, 1 + Math.floor(p * tiles.length * .999));
+      count.textContent = String(k).padStart(2, '0');
+      tiles.forEach(t => { const b = t.getBoundingClientRect(); const c = (b.left + b.width / 2) / innerWidth - .5; t.style.setProperty('--c', c.toFixed(3)); });
+    };
+    addEventListener('scroll', () => requestAnimationFrame(move), { passive: true });
+    addEventListener('resize', size);
+    addEventListener('load', size);
+    size();
+  }
+
+  // 1f. Portfolio page: name letters rise, live IST clock, case reveals, hover previews.
+  const pfName = document.querySelector('.pf-name');
+  if (pfName) {
+    let i = 0;
+    pfName.querySelectorAll('.l1, .l2').forEach(line => {
+      line.innerHTML = [...line.textContent].map(ch => `<span class="c" style="--i:${i++}">${ch}</span>`).join('');
+    });
+    setTimeout(() => pfName.classList.add('in'), still ? 0 : 120);
+    const clock = document.querySelector('.pf-clock');
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }) + ' IST'; };
+    tick(); setInterval(tick, 1000);
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .2 });
+    document.querySelectorAll('.pf-case, .pf-statement, .pf-stats, .pf-hello').forEach(el => { if (!el.classList.contains('pf-case')) el.classList.add('rise'); io2.observe(el); });
+    const shots = [...document.querySelectorAll('.pf-shot')];
+    if (shots.length && !still) {
+      const grow = () => shots.forEach(sh => { const r = sh.getBoundingClientRect(); const v = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .85))); sh.style.setProperty('--p', v.toFixed(3)); });
+      addEventListener('scroll', () => requestAnimationFrame(grow), { passive: true }); grow();
+    }
+    const prev = document.querySelector('.pf-preview');
+    if (prev && finePointer && !still) {
+      let x = 0, y = 0, cx = 0, cy = 0, on = false;
+      document.querySelectorAll('.pf-rows li > *').forEach(row => {
+        row.addEventListener('pointerenter', () => { prev.src = row.dataset.img; prev.classList.add('on'); on = true; });
+        row.addEventListener('pointerleave', () => { prev.classList.remove('on'); on = false; });
+      });
+      addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+      const follow = () => { cx += (x - cx) * .14; cy += (y - cy) * .14; prev.style.transform = `translate(${cx + 30}px, ${cy - 160}px) rotate(${((x - cx) * .05).toFixed(2)}deg)`; requestAnimationFrame(follow); };
+      follow();
+    }
+  }
+
+  // 1g. Editorial founder page: lines rise, list hover card follows the pointer.
+  const p2 = document.querySelector('.pf2');
+  if (p2) {
+    const big = p2.querySelector('.p2-big');
+    if (big) setTimeout(() => big.classList.add('in'), still ? 0 : 150);
+    const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); } }), { threshold: .15 });
+    p2.querySelectorAll('.p2-r').forEach(el => io3.observe(el));
+    const card = p2.querySelector('.p2-card');
+    if (card && finePointer && !still) {
+      const ci = card.querySelector('img'), cb = card.querySelector('b'), cs = card.querySelector('span');
+      let x = 0, y = 0, cx = 0, cy = 0;
+      p2.querySelectorAll('.p2-list li > *').forEach(row => {
+        row.addEventListener('pointerenter', () => { ci.src = row.dataset.img; cb.textContent = row.dataset.t; cs.textContent = row.dataset.d; card.classList.add('on'); });
+        row.addEventListener('pointerleave', () => card.classList.remove('on'));
+      });
+      addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+      const follow = () => { cx += (x - cx) * .16; cy += (y - cy) * .16; card.style.transform = `translate(${(cx - 150).toFixed(1)}px, ${(cy - 70).toFixed(1)}px)`; requestAnimationFrame(follow); };
+      follow();
+    }
+  }
+
+  // 1h. Gallery room: scrolling walks sideways past the framed work.
+  const room = document.querySelector('.p2-room');
+  if (room && !still) {
+    const track = room.querySelector('.room-track'), sign = room.querySelector('.room-sign'), arts = [...track.children];
+    const k = room.querySelector('.rn-k'), n = room.querySelector('.rn-n'), t = room.querySelector('.rn-t'), bar = room.querySelector('.rn-bar i');
+    n.textContent = String(arts.length).padStart(2, '0');
+    let dist = 0;
+    const size = () => { dist = track.scrollWidth - innerWidth; walk(); };
+    const prog = () => Math.min(1, Math.max(0, -room.getBoundingClientRect().top / (room.offsetHeight - innerHeight)));
+    const walk = () => {
+      const p = prog(), x = -p * dist;
+      track.style.transform = `translateX(${x.toFixed(1)}px)`;
+      sign.style.transform = `translateX(${(x * 0.9).toFixed(1)}px)`;
+      bar.style.transform = `scaleX(${p.toFixed(3)})`;
+      room.classList.toggle('moved', p > .02);
+      let best = 0, bd = 1e9;
+      arts.forEach((a, i) => { const r = a.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - innerWidth / 2); if (d < bd) { bd = d; best = i; } });
+      k.textContent = String(best + 1).padStart(2, '0'); t.textContent = arts[best].dataset.t;
+    };
+    const go = dir => {
+      const cur = parseInt(k.textContent, 10) - 1, i = Math.min(arts.length - 1, Math.max(0, cur + dir));
+      const a = arts[i], centre = a.offsetLeft + a.offsetWidth / 2 - innerWidth / 2, p = Math.min(1, Math.max(0, centre / dist));
+      scrollTo({ top: room.offsetTop + p * (room.offsetHeight - innerHeight), behavior: 'smooth' });
+    };
+    room.querySelector('.prev').addEventListener('click', () => go(-1));
+    room.querySelector('.next').addEventListener('click', () => go(1));
+    addEventListener('scroll', () => requestAnimationFrame(walk), { passive: true });
+    addEventListener('resize', size); addEventListener('load', size); size();
   }
 
   // 1c. Order cards stack: as the next card slides over, the one below sinks back and dims.

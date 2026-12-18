@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=19">
+<link rel="stylesheet" href="{root}style.css?v=30">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=18" defer></script>
+<script src="{root}site.js?v=27" defer></script>
 </body>
 </html>
 '''
@@ -148,6 +148,9 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 {CONTACT}</main>''')
 
 GIT = 'https://github.com/shanmukesh-developer/'
+FWORDS = ['ZenWe', 'SV Game Zone', 'SV Watcher', 'BESTA', 'IPL Auction', 'Code Practice', 'Smart Messenger', 'AgriHope', 'Close Chat', 'StudyOS']
+FROW = ''.join(f'<span>{w}</span>' for w in FWORDS * 2)
+FSTRIP = f'<div class="strips" aria-hidden="true"><div class="strip"><div>{FROW}</div></div><div class="strip back"><div>{FROW}</div></div></div>'
 # name, what it is, picture, GitHub repository (None = not linked: no public code, or the code must be cleaned first)
 PROJECTS = [('BESTA', 'Restaurant system: QR menu, table orders and kitchen screen.', 'besta-restaurant', 'restaurant-management-software'),
             ('IPL Auction', 'Bid for players against friends in a live auction room.', 'ipl-auction', 'ipl-aution'),
@@ -160,29 +163,109 @@ def tile(name, what, pic, repo):
     tag, end = (f'a class="tile rise" href="{GIT}{repo}"', 'a') if repo else ('div class="tile rise"', 'div')
     return f'<{tag}><img loading="lazy" src="@@img/project-{pic}.webp" width="760" height="760" alt=""><span><b>{name}</b>{what}</span></{end}>\n'
 
+
+# The ride: one stop per project. (board name, line label, colour, kicker, headline, body, tags, buttons, art, art size, callouts)
+def _btn(href, label, gold=False): return f'<a class="jx{" gold" if gold else ""}" href="{href}">{label}</a>'
+STOPS = [
+  ('HOSTEL GATE', 'Gate', '#F2C230', 'Hostel gate &#183; Departure', None, None, [], [_btn(PLAY, 'ZenWe on Google Play &#8599;', True), _btn('https://www.linkedin.com/in/kunjam-shanmukesh', 'LinkedIn'), _btn('https://github.com/shanmukesh-developer', 'GitHub')], ('@@img/kunjam-shanmukesh-founder-portrait-cutout-clean-2026-12-19.webp', 432, 571, ' me'), [(30,18,70,200,'Kunjam Shanmukesh'),(70,62,60,-20,'SRM University AP')], 'THE FOUNDER'),
+  ('ZENWE', 'ZenWe', '#E0533D', 'ZenWe &#183; Food delivery', 'Food at the gate.', 'Restaurants, local stalls, groceries, repairs, tailoring and laundry, for two campuses. App, server, rider app and admin tools, all built by him.', ['Android app','Backend','Rider app','Admin'], [_btn(PLAY, 'Open on Google Play &#8599;', True)], ('@@img/zenwe-art-parcel.webp', 900, 900, ''), [(28,58,70,200,'Dum biryani, copper handi'),(70,30,60,-20,'Sealed kraft bag'),(78,70,50,-10,'Cold juice')], 'ZENWE &#183; THE ORDER'),
+  ('SV GAME ZONE', 'Games', '#9B7BFF', 'SV Game Zone &#183; Play', '35 games, one room.', 'Tambola, Ludo, Rummy and arcade games. Play with friends online and talk on voice chat, in the browser or on Android.', ['Realtime','Multiplayer','Voice chat'], [_btn('https://sv-game-zone.onrender.com/', 'Play now &#8599;', True), _btn(GIT + 'houseee-game', 'Code')], ('@@img/zenwe-art-games.webp', 900, 900, ''), [(30,35,70,200,'35 games'),(72,66,60,-15,'Voice chat built in')], 'SV GAME ZONE'),
+  ('SV WATCHER', 'Watcher', '#58A6FF', 'SV Watcher &#183; Watch', 'Films, in sync.', 'Watch together with friends from anywhere, with voice and chat. A free app for Windows.', ['Electron','Sync','Voice'], [_btn(URL + 'sv-watcher/', 'Get SV Watcher &#8599;', True)], ('@@img/zenwe-art-cinema.webp', 900, 900, ''), [(28,40,70,200,'Synced playback'),(72,70,60,-15,'Watch together')], 'SV WATCHER'),
+]
+_P = {p[0]: p for p in PROJECTS}
+for name, board, label, colour, head, extra, tags, notes in [
+  ('BESTA', 'BESTA', 'BESTA', '#E8A23A', 'Orders, straight to the kitchen.', 'Guests scan a QR menu, orders land on the kitchen screen, tables stay in sync.', ['QR menu','Kitchen screen','Tables'], [(30,30,70,200,'Kitchen screen'),(72,70,60,-15,'Table orders')]),
+  ('IPL Auction', 'IPL AUCTION', 'IPL', '#4FA3FF', 'Bid like it is live.', 'A live auction room: friends join, the clock runs, the highest bid wins the player.', ['Realtime','Rooms','Bidding'], [(28,40,70,200,'Live bids'),(72,66,60,-15,'Friends in one room')]),
+  ('Code Practice', 'CODE PRACTICE', 'Code', '#4CC38A', 'Write it. Run it.', 'Python, JavaScript, C and Java in the browser, with lessons that run your code.', ['4 languages','Lessons','Runner'], [(30,32,70,200,'Runs your code'),(72,68,60,-15,'Step by step lessons')]),
+  ('Smart Messenger', 'MESSENGER', 'Chat', '#B98CFF', 'Chat that remembers.', 'Office chat that can answer questions from your team\u2019s past messages.', ['Team chat','Search','Answers'], [(28,36,70,200,'Answers from history'),(72,70,60,-15,'Team chat')]),
+  ('AgriHope', 'AGRIHOPE', 'Agri', '#7FD36B', 'Prices for farmers.', 'Crop prices and government schemes in one place. Built for Smart India Hackathon.', ['SIH','Crop prices','Schemes'], [(30,36,70,200,'Crop prices'),(72,66,60,-15,'Government schemes')]),
+  ('Close Chat', 'CLOSE CHAT', 'Close', '#FF7A8A', 'Just the two of you.', 'A private one to one chat that updates in real time.', ['Private','Realtime','1 to 1'], [(30,30,70,200,'Private by design'),(56,74,60,-15,'Real time')]),
+  ('StudyOS', 'STUDYOS', 'Study', '#FFC857', 'Practice, even offline.', 'Algorithm practice that keeps working with no internet.', ['Offline','Algorithms','Practice'], [(28,40,70,200,'Works offline'),(72,70,60,-15,'Algorithm drills')]),
+]:
+    _, what, pic, repo = _P[name]
+    btns = [_btn(GIT + repo, 'Code on GitHub &#8599;', True)] if repo else []
+    ART = {'BESTA': 'besta', 'IPL Auction': 'ipl', 'Code Practice': 'code', 'Smart Messenger': 'messenger', 'AgriHope': 'agri', 'Close Chat': 'closechat', 'StudyOS': 'study'}
+    KIND = {'BESTA': 'Restaurant system', 'IPL Auction': 'Live auction', 'Code Practice': 'Learn to code', 'Smart Messenger': 'Office chat', 'AgriHope': 'For farmers', 'Close Chat': 'Private chat', 'StudyOS': 'Offline practice'}
+    STOPS.append((board, label, colour, f'{name} &#183; {KIND[name]}', head, extra, tags, btns, (f'@@img/zenwe-art-{ART[name]}.webp', 900, 900, ''), notes, name.upper()))
+STOPS.append(('SRM AP', 'Campus', '#F2C230', 'SRM University AP &#183; Arrival', 'Built on campus.', 'Computer Science student at SRM University AP, Amaravati. Everything here started from a hostel room.', [], [_btn('mailto:' + MAIL, 'Say hello &#8599;', True), _btn('#gallery', 'Walk the gallery &#8595;')], ('@@img/campus-srm-ap-plaza-beside-hostels-commons.webp', 1400, 1153, ' photo'), [(28,30,70,200,'Amaravati'),(72,72,60,-15,'Hostels beside the plaza')], 'SRM UNIVERSITY AP'))
+
+def _art(k, a, notes, cap):
+    src, w, h, cls = a
+    n = ''.join(f'<span class="note" style="--x:{x}%;--y:{y}%;--l:{l}px;--a:{d}deg"><i></i>{t}</span>' for x, y, l, d, t in notes)
+    return f'<figure class="jart{cls}{" on" if k == 0 else ""}" data-k="{k}"><img src="{src}" width="{w}" height="{h}" alt="" loading="{"eager" if k < 2 else "lazy"}"><figcaption>FIG. {k + 1:02d} &#183; {cap}</figcaption>{n}</figure>'
+def _chap(k, st):
+    board, label, colour, kick, head, body, tags, btns, art, notes, cap = st
+    num = f'{k + 1:02d} &#183; '
+    if k == 0:
+        h = f'<h1 class="jh">Kunjam Shanmukesh.<span>Founder &amp; developer of ZenWe.</span></h1><p class="jb">{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>'
+    else:
+        h = f'<h2 class="jh">{head}</h2><p class="jb">{body}</p>'
+    t = f'<ul class="jt">{"".join(f"<li>{x}</li>" for x in tags)}</ul>' if tags else ''
+    b = f'<p class="jbtn">{"".join(btns)}</p>' if btns else ''
+    return f'<div class="jc{" on" if k == 0 else ""}" data-k="{k}" style="--c:{colour}"><p class="je">{num}{kick}</p>{h}{t}{b}</div>'
+RIDE = ('<div class="jstage" aria-hidden="true">' + ''.join(_art(k, st[8], st[9], st[10]) for k, st in enumerate(STOPS)) + '</div>\n'
+        + '\n'.join(_chap(k, st) for k, st in enumerate(STOPS)) + '\n'
+        + '<ol class="jr-line" aria-hidden="true">' + ''.join(f'<li style="--c:{st[2]}" data-name="{st[0]}"><i></i><span>{k + 1:02d} {st[1]}</span></li>' for k, st in enumerate(STOPS)) + '<span class="jr-prog"></span></ol>')
+
 page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
      f'{NAME} is the founder and developer of ZenWe, the food delivery, grocery and campus services app for SRM University AP and Amrita University.',
-     [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COMPANY, APP, FAQ], f'''<main>
-<section class="hero founder"><div class="say"><p class="kicker">Founder and developer of ZenWe</p>
-<h1>Kunjam <em>Shanmukesh</em></h1>
-<p class="lede">{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
-<p class="go"><a class="btn" href="{PLAY}">ZenWe on Google Play</a><a class="ghost" href="https://www.linkedin.com/in/kunjam-shanmukesh">LinkedIn</a><a class="ghost" href="https://github.com/shanmukesh-developer">GitHub</a></p>
-<ul class="facts"><li><b>ZenWe</b>food delivery app</li><li><b>SRM AP</b>Computer Science</li><li><b>9+</b>projects built</li></ul></div>
-<div class="stage">{portrait(' big')}<img class="rider" src="@@img/zenwe-rider-photoreal.webp" width="520" height="482" alt="ZenWe rider on a red scooter carrying a parcel"></div></section>
+     [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COMPANY, APP], f'''<main class="pf2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@200;300;500&family=JetBrains+Mono:wght@500;700&display=swap">
+<section class="jr" id="ride" aria-label="The ride"><div class="jr-pin">
+<canvas class="jr-gl" aria-hidden="true"></canvas><div class="jr-fade" aria-hidden="true"></div>
+<div class="jr-board" aria-hidden="true"><div class="jb-top"><span>ZENWE LINE</span><span class="jb-pl">GATE 1</span><b class="jb-clock">00:00:00</b></div>
+<div class="jb-row"><span>DEPART</span><span>RIDE</span><span>TO</span><span class="r">STOP</span></div>
+<div class="jb-row big"><b class="jb-dep">00:00</b><i>ZW 01</i><b class="jb-to">HOSTEL GATE</b><b class="r jb-no">01</b></div>
+<div class="jb-tick"><span>ZENWE &#183; SV GAME ZONE &#183; SV WATCHER &#183; BESTA &#183; IPL AUCTION &#183; CODE PRACTICE &#183; AGRIHOPE &#183; STUDYOS &#183; ZENWE &#183; SV GAME ZONE &#183; SV WATCHER &#183; BESTA &#183; IPL AUCTION &#183; CODE PRACTICE &#183; AGRIHOPE &#183; STUDYOS &#183; </span></div>
+<div class="jb-foot"><span class="dot"></span>ON TIME<span class="r">SCROLL TO RIDE</span></div></div>
+<div class="jr-hud" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><span class="jr-geo">16.4632&#176; N &#183; 80.5064&#176; E</span><span class="jr-alt">ALT 4.2 M &#183; HDG 000&#176;</span></div>
+<div class="jr-stat" aria-hidden="true"><span><i class="dot"></i>ZW 01 &#183; GATE &#8594; CAMPUS</span><span class="jr-km">0.00 KM</span><span class="jr-kmh">0 KM/H</span></div>
 
-<section class="app built"><div class="apptext rise"><p class="kicker">The main work</p><h2>ZenWe</h2><p>A food delivery app that also handles groceries, local stalls, repairs, tailoring and laundry. Live on Google Play.</p><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
-<div class="screens">{PHONES}</div></section>
+{RIDE}
+</div></section>
+<script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
+<script type="module" src="@@img/../journey.js?v=5"></script>
 
-<section class="games"><div class="apptext rise"><p class="kicker">Also built</p><h2>SV Game Zone</h2><p>35 free games, from Tambola, Ludo and Rummy to arcade. Play with friends online and talk on voice chat, in the browser or on Android.</p><p class="go"><a class="btn violet" href="https://sv-game-zone.onrender.com/">Play in the browser</a><a class="ghost" href="{GIT}houseee-game">Code on GitHub</a></p></div>
-<div class="cards rise"><img class="big" loading="lazy" src="@@img/sv-game-zone-rummy.webp" width="1100" height="755" alt="Rummy in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-tambola.webp" width="266" height="355" alt="Tambola in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-ludo.webp" width="267" height="355" alt="Ludo in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-snakes-ladders.webp" width="266" height="355" alt="Snakes and Ladders in SV Game Zone"></div></section>
+<section class="p2-room" id="gallery" aria-label="Projects gallery"><div class="room-pin">
+<div class="room-wall"></div><div class="room-floor"></div>
+<div class="room-sign"><p class="p2-label">Now showing</p><p class="room-title">The work of<br>{NAME}</p><p class="room-sub">Apps, games and tools, 2024 to now</p></div>
+<div class="room-track">
+<a class="art wide" href="{PLAY}" data-t="ZenWe"><span class="lamp"></span><span class="frame gold"><img loading="lazy" src="@@img/zenwe-hero-food-group.webp" width="900" height="805" alt="ZenWe: biryani, rolls and juices"></span><span class="plaque"><b>ZenWe</b>Food delivery app, live on Google Play</span></a>
+<a class="art tall" href="{PLAY}" data-t="ZenWe app"><span class="lamp"></span><span class="frame black"><img loading="lazy" src="@@img/biryani.webp" width="560" height="1218" alt="Biryani dishes in the ZenWe app"></span><span class="plaque"><b>ZenWe app</b>Restaurant menus, three taps to order</span></a>
+<a class="art wide" href="https://sv-game-zone.onrender.com/" data-t="SV Game Zone"><span class="lamp"></span><span class="frame white"><img loading="lazy" src="@@img/sv-game-zone-rummy.webp" width="1100" height="755" alt="Rummy in SV Game Zone"></span><span class="plaque"><b>SV Game Zone</b>35 free games with voice chat</span></a>
+<a class="art square" href="{URL}sv-watcher/" data-t="SV Watcher"><span class="lamp"></span><span class="frame black"><img loading="lazy" src="@@img/sv-watcher-icon.webp" width="320" height="320" alt="SV Watcher icon"></span><span class="plaque"><b>SV Watcher</b>Watch films in sync with friends</span></a>
+{''.join(f'<{"a href=" + chr(34) + GIT + repo + chr(34) if repo else "div"} class="art square" data-t="{name}"><span class="lamp"></span><span class="frame {["gold","white","black"][k % 3]}"><img loading="lazy" src="@@img/project-{pic}.webp" width="760" height="760" alt="{name}"></span><span class="plaque"><b>{name}</b>{what}</span></{"a" if repo else "div"}>' for k, (name, what, pic, repo) in enumerate(PROJECTS))}
+</div>
+<div class="room-nav"><button class="rn prev" type="button" aria-label="Previous work">&#8592;</button><div class="rn-mid"><p><b class="rn-k">01</b> / <span class="rn-n">11</span><span class="rn-t">ZenWe</span></p><span class="rn-bar"><i></i></span></div><button class="rn next" type="button" aria-label="Next work">&#8594;</button></div>
+<p class="room-hint" aria-hidden="true">Scroll to walk the room</p>
+</div></section>
 
-<section class="also"><div class="head rise"><p class="kicker dark">More projects</p><h2>More things built.</h2></div><div class="tiles">
-<a class="tile watcher rise" href="{URL}sv-watcher/"><img loading="lazy" src="@@img/sv-watcher-icon.webp" width="320" height="320" alt="SV Watcher icon"><span><b>SV Watcher</b>Watch films in sync with friends, with voice and chat. Free for Windows.</span></a>
-{''.join(tile(*t) for t in PROJECTS)}</div></section>
+<section class="p2-list-wrap"><p class="p2-label">How I build</p>
+<ol class="p2-list">
+<li><div data-img="@@img/zenwe-rider-photoreal.webp" data-t="The whole thing" data-d="App, server, rider app and admin tools, all built in house."><span class="n">001</span><span class="s">/</span><span class="t">Build the whole thing.</span></div></li>
+<li><div data-img="@@img/biryani.webp" data-t="Three taps" data-d="Pick, pay your way, meet your rider at the gate."><span class="n">002</span><span class="s">/</span><span class="t">Three taps or it is too many.</span></div></li>
+<li><div data-img="@@img/campus-srm-ap-plaza-beside-hostels-commons.webp" data-t="Campus first" data-d="Made around real hostel gates and real meal times."><span class="n">003</span><span class="s">/</span><span class="t">If students do not use it, it does not count.</span></div></li>
+<li><div data-img="@@img/zenwe-hero-food-group.webp" data-t="Real food" data-d="Real dishes, real prices, no fake discounts."><span class="n">004</span><span class="s">/</span><span class="t">Real food, real prices.</span></div></li>
+<li><div data-img="@@img/groceries.webp" data-t="Tested on phones" data-d="Every build is tried on a real phone before it ships."><span class="n">005</span><span class="s">/</span><span class="t">Test it on a real phone.</span></div></li>
+<li><div data-img="@@img/tech-repairs.webp" data-t="Fix it at the root" data-d="Find the real cause, not a quick patch."><span class="n">006</span><span class="s">/</span><span class="t">Fix the cause, not the symptom.</span></div></li>
+<li><div data-img="@@img/local-stalls.webp" data-t="Free first" data-d="Start on free tools, pay only when there is no other way."><span class="n">007</span><span class="s">/</span><span class="t">Free first. Pay only when you must.</span></div></li>
+<li><div data-img="@@img/sv-game-zone-ludo.webp" data-t="Keep shipping" data-d="Small changes, every day, live by dinner time."><span class="n">008</span><span class="s">/</span><span class="t">Ship today. Improve tomorrow.</span></div></li>
+</ol><div class="p2-card" aria-hidden="true"><img alt=""><p><b></b><span></span></p></div></section>
 
-<section class="qa"><div class="rise"><p class="kicker dark">Questions</p><h2>About ZenWe</h2></div><div class="list">
-{''.join(f"<div class='item rise'><h3>{q}</h3><p>{a}</p></div>" for q, a in QA)}</div></section>
-{CONTACT}</main>''', share='kunjam-shanmukesh-founder-share-2026-12-18.jpg')
+<section class="p2-craft"><p class="p2-label">What I build</p>
+<p class="p2-big2 p2-r">Mobile apps<br>Servers &amp; data<br><span class="g">Realtime games</span><br>Admin tools</p>
+<div class="p2-cols p2-r"><div><p class="p2-label">Areas</p><ul><li>Food delivery</li><li>Groceries</li><li>Campus services</li><li>Games</li><li>Video</li><li>Learning</li><li>Farming</li></ul></div>
+<div><p class="p2-label">Made with</p><ul><li>React Native</li><li>Node.js</li><li>PostgreSQL</li><li>Electron</li><li>Google Cloud</li><li>Firebase</li></ul></div></div></section>
+
+<section class="p2-letter-wrap"><div class="p2-letter p2-r"><p>ZenWe started with a simple problem: food on campus was hard to get to the hostel gate, on time, at a fair price.</p>
+<p>So I built the app, the server, the rider app and the admin tools, and kept going until students could order in three taps.</p>
+<p>I like building the whole thing, from the first screen people touch to the system that keeps it running at dinner time.</p>
+<p>If you are building something for students, or want your shop on ZenWe, I would like to hear from you.</p>
+<div class="p2-sign"><img src="{PHOTO}" width="432" height="571" alt="{NAME}"><p><b>{NAME}</b>Founder and developer, ZenWe</p></div></div></section>
+
+<section class="p2-end"><div class="p2-r"><p class="p2-small">ZenWe</p><p class="p2-big3">Let&#8217;s build<br>something.</p>
+<p class="p2-btns"><a class="p2-pill" href="mailto:{MAIL}">Contact me &#8594;</a><a class="p2-pill ghost" href="https://www.linkedin.com/in/kunjam-shanmukesh">LinkedIn</a><a class="p2-pill ghost" href="https://github.com/shanmukesh-developer">GitHub</a></p></div>
+<img class="p2-portrait" loading="lazy" src="{PHOTO}" width="432" height="571" alt=""></section>
+</main>''', share='kunjam-shanmukesh-founder-share-2026-12-18.jpg')
 
 root = pathlib.Path(__file__).parent
 (root / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n', newline='\n')
