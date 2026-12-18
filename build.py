@@ -54,7 +54,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=13">
+<link rel="stylesheet" href="{root}style.css?v=14">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body class="js-off">
@@ -69,7 +69,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=13" defer></script>
+<script src="{root}site.js?v=14" defer></script>
 </body>
 </html>
 '''
@@ -109,11 +109,11 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 {STRIP}
 
 <section class="order" id="order"><div class="head rise"><p class="kicker dark">What you can order</p><h2>Everything a hostel room runs on.</h2></div>
-<div class="photos">
-<figure class="tall rise"><img loading="lazy" src="@@img/photo-copper-handi-curry.webp" width="900" height="1407" alt="Curry served in a copper handi"><figcaption><i>01</i><b>Restaurant food</b>Menus from the places around campus, packed hot.</figcaption></figure>
-<figure class="rise"><img loading="lazy" src="@@img/photo-fruit-stall.webp" width="1200" height="675" alt="Fruit stall with mangoes, oranges and watermelon"><figcaption><i>02</i><b>Local stalls</b>Small kitchens and stalls near campus.</figcaption></figure>
-<figure class="tall rise"><img loading="lazy" src="@@img/photo-grocery-bag.webp" width="900" height="1200" alt="Tomatoes and greens in a mesh shopping bag"><figcaption><i>03</i><b>Groceries</b>Snacks, fruit, bakery and daily needs.</figcaption></figure>
-<figure class="rise"><img loading="lazy" src="@@img/photo-laptop-repair.webp" width="1050" height="510" alt="Hands repairing an open laptop"><figcaption><i>04</i><b>Services</b>Laptop and phone repairs, tailoring and laundry.</figcaption></figure>
+<div class="stack">
+<article class="card food" style="--i:0"><div class="words"><span class="num">01</span><h3>Restaurant food</h3><p>Biryani, meals, rolls and more from the restaurants around campus. Packed hot and brought to your hostel gate in the next delivery slot.</p><ul><li>Biryani</li><li>Meals</li><li>Rolls</li><li>Chinese</li></ul></div><figure class="rise"><img loading="lazy" src="@@img/photo-copper-handi-curry.webp" width="900" height="1407" alt="Curry served in a copper handi"></figure></article>
+<article class="card stall" style="--i:1"><div class="words"><span class="num">02</span><h3>Local stalls</h3><p>Small kitchens and stalls near campus, from evening snacks to fresh fruit, now a few taps away.</p><ul><li>Snacks</li><li>Fresh fruit</li><li>Juices</li><li>Pickles</li></ul></div><figure class="rise"><img loading="lazy" src="@@img/photo-fruit-stall.webp" width="1200" height="675" alt="Fruit stall with mangoes, oranges and watermelon"></figure></article>
+<article class="card grocery" style="--i:2"><div class="words"><span class="num">03</span><h3>Groceries</h3><p>Bakery, fruit and daily needs for the room, delivered with your order instead of a walk to the market.</p><ul><li>Bakery</li><li>Fruit</li><li>Daily needs</li><li>Snacks</li></ul></div><figure class="rise"><img loading="lazy" src="@@img/photo-grocery-bag.webp" width="900" height="1200" alt="Tomatoes and greens in a mesh shopping bag"></figure></article>
+<article class="card service" style="--i:3"><div class="words"><span class="num">04</span><h3>Services</h3><p>Laundry, tailoring and laptop or phone repairs, booked in the app and handled by people near campus.</p><ul><li>Laundry</li><li>Laptop repair</li><li>Phone repair</li><li>Tailoring</li></ul></div><figure class="rise"><img loading="lazy" src="@@img/photo-laptop-repair.webp" width="1050" height="510" alt="Hands repairing an open laptop"></figure></article>
 </div></section>
 
 <section class="how" id="how"><div class="pin">

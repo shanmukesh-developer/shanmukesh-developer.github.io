@@ -452,3 +452,34 @@ html.intro-on .hero h1 em::after { animation-delay: calc(var(--start) + 1s); }
 .table .spread { z-index: 2; }
 @media (max-width: 620px) { .orbit li { font-size: .72rem; padding: 6px 11px 6px 6px; } .orbit li i { width: 12px; height: 12px; } .ring text { font-size: 9px; } }
 @media (prefers-reduced-motion: reduce) { .ring { animation: none; } .table .spread { animation: none; } .orbit li { display: none; } }
+
+/* ---------- What you can order: stacking cards (19 Dec) ---------- */
+.stack { margin-top: 48px; display: grid; gap: 28px; padding-bottom: 40px; }
+.card { --i: 0; --k: 0; --fg: #fff; position: sticky; top: calc(96px + var(--i) * 22px); display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: stretch;
+  min-height: min(64vh, 520px); padding: 34px; border-radius: 34px; color: #fff; overflow: hidden; isolation: isolate;
+  box-shadow: 0 -16px 40px -24px rgb(11 26 44 / .45), 0 40px 70px -40px rgb(11 26 44 / .6);
+  transform-origin: 50% 0; scale: calc(1 - var(--k) * .06); filter: brightness(calc(1 - var(--k) * .35)); will-change: scale, filter; }
+.card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; pointer-events: none;
+  background: radial-gradient(60% 80% at 0% 100%, rgb(255 255 255 / .16), transparent 60%); }
+.card.food { background: linear-gradient(135deg, #7A1F1A, #B3202C); }
+.card.stall { background: linear-gradient(135deg, #1E5B3A, #2F8A55); }
+.card.grocery { background: linear-gradient(135deg, #F2B705, #FBE04B); color: var(--night); --fg: var(--night); }
+.card.service { background: linear-gradient(135deg, #0B1A2C, #12365A); }
+.card .words { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 8px 4px; }
+.card .num { font: 800 clamp(5rem, 11vw, 9.5rem)/.8 Bricolage, sans-serif; letter-spacing: -.06em; opacity: .9;
+  -webkit-text-stroke: 2px var(--fg); color: transparent; }
+.card h3 { margin: 0; font: 800 clamp(2rem, 4vw, 3.4rem)/1 Bricolage, sans-serif; letter-spacing: -.03em; }
+.card p { margin: 0; max-width: 30em; font-size: 1.05rem; opacity: .85; }
+.card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.card li { padding: 8px 14px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 700; font-size: .85rem; opacity: .9; transition: background .3s, color .3s; }
+.card li:hover { background: #fff; color: var(--night); border-color: #fff; }
+.card.grocery li:hover { background: var(--night); color: var(--yellow); border-color: var(--night); }
+.card figure { border-radius: 24px; min-height: 280px; box-shadow: none; }
+.order .head { position: relative; z-index: 1; }
+@media (max-width: 1000px) {
+  .card { grid-template-columns: 1fr; top: calc(80px + var(--i) * 14px); padding: 22px; gap: 18px; border-radius: 26px; min-height: 0; }
+  .card figure { min-height: 0; aspect-ratio: 16 / 10; order: -1; }
+  .card .num { font-size: 3.4rem; -webkit-text-stroke-width: 1.5px; }
+  .card .words { gap: 12px; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .card { scale: 1; filter: none; } }

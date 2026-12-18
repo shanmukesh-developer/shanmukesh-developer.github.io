@@ -63,6 +63,25 @@
     hero.addEventListener('pointerleave', () => { table.style.setProperty('--mx', 0); table.style.setProperty('--my', 0); });
   }
 
+  // 1c. Order cards stack: as the next card slides over, the one below sinks back and dims.
+  const cards = [...document.querySelectorAll('.stack .card')];
+  if (cards.length && !still) {
+    const stackUp = () => {
+      cards.forEach((c, i) => {
+        const next = cards[i + 1];
+        let k = 0;
+        if (next) {
+          const top = c.getBoundingClientRect().top, nTop = next.getBoundingClientRect().top, h = c.offsetHeight;
+          k = Math.min(1, Math.max(0, 1 - (nTop - top) / h));
+        }
+        c.style.setProperty('--k', k.toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => requestAnimationFrame(stackUp), { passive: true });
+    addEventListener('resize', stackUp);
+    stackUp();
+  }
+
   // 2. Things fade and rise into place as they scroll in.
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
