@@ -9,7 +9,7 @@ NAME = 'Kunjam Shanmukesh'
 PERSON = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#person', 'name': NAME, 'alternateName': 'Shanmukesh Kunjam',
           'jobTitle': 'Founder and developer of ZenWe',
           'description': NAME + ' is the founder and developer of ZenWe.', 'url': URL + 'kunjam-shanmukesh/', 'worksFor': {'@id': URL + '#company'},
-          'image': URL + 'img/kunjam-shanmukesh-founder-of-zenwe.jpg',
+          'image': URL + 'img/kunjam-shanmukesh-founder-of-zenwe-headshot.jpg',
           'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'SRM University AP'},
           'sameAs': ['https://www.linkedin.com/in/kunjam-shanmukesh', 'https://github.com/shanmukesh-developer', 'https://leetcode.com/u/shannu_3000/']}
 COMPANY = {'@type': 'Organization', '@id': URL + '#company', 'name': 'ZenWe', 'alternateName': 'Zenwe Community and Services', 'url': URL, 'logo': URL + 'img/zenwe-icon.png',
@@ -33,6 +33,7 @@ FAQ = {'@type': 'FAQPage', '@id': URL + 'kunjam-shanmukesh/#questions', 'mainEnt
 
 def page(path, title, desc, graph, body, share='zenwe-share.png'):
     root = '../' if path else ''
+    home = root or './'
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -51,15 +52,22 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <meta property="og:url" content="{URL}{path}">
 <meta property="og:image" content="{URL}img/{share}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBE04B">
+<meta name="theme-color" content="#0E1F33">
 <link rel="preload" href="{root}fonts/bricolage-800.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=5">
+<link rel="stylesheet" href="{root}style.css?v=6">
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="bar"><a class="brand" href="{root or './'}">ZenWe</a><nav><a href="{root}kunjam-shanmukesh/">Founder</a><a href="{root or './'}#contact">Contact</a></nav></header>
+<header class="bar"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
+<nav><a href="{home}#order">Order</a><a href="{home}#how">How it works</a><a href="{root}kunjam-shanmukesh/">Founder</a><a class="pill" href="{PLAY}">Get the app</a></nav></header>
 {body.replace('@@', root)}
-<footer><p>ZenWe, founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a></p><p><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></p></footer>
+<footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
+<p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
+<div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}), {{ threshold: .18 }});
+document.querySelectorAll('.rise').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
 '''
@@ -67,35 +75,56 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding='utf-8', newline='\n')
 
-CONTACT = f'''<section class="contact" id="contact"><div><h2>Talk to ZenWe</h2>
-<p>Orders, shop partnerships or anything else.</p></div>
-<p class="lines"><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a></p></section>'''
+CONTACT = f'''<section class="contact" id="contact"><div class="rise"><p class="kicker dark">Talk to us</p><h2>Hungry, or want your shop on ZenWe?</h2>
+<p>Orders, shop partnerships, riders or anything else. A real person answers.</p></div>
+<div class="lines rise"><a href="tel:{PHONE}"><small>Call or WhatsApp</small>{PHONE_TEXT}</a><a href="mailto:{MAIL}"><small>Email</small>{MAIL}</a></div></section>'''
 
-PORTRAIT = f'<img src="@@img/kunjam-shanmukesh-founder-of-zenwe.webp" width="460" height="460" alt="{NAME}, founder and developer of ZenWe"'
-def screen(name, alt): return f'<img loading="lazy" src="@@img/{name}.webp" width="560" height="1218" alt="{alt}">'
+PHOTO = '@@img/kunjam-shanmukesh-founder-portrait-cutout.webp'
+def portrait(extra=''):
+    return f'<div class="disc{extra}"><img src="{PHOTO}" width="432" height="571" alt="{NAME}, founder and developer of ZenWe"></div>'
+def phone(name, alt): return f'<div class="phone"><img loading="lazy" src="@@img/{name}.webp" width="560" height="1218" alt="{alt}"></div>'
+PHONES = (phone('biryani', 'Biryani dishes from restaurants in the ZenWe app') + phone('groceries', 'Groceries in the ZenWe app')
+          + phone('local-stalls', 'Local stalls in the ZenWe app') + phone('tech-repairs', 'Repairs, tailoring and laundry in the ZenWe app'))
+WORDS = ['Biryani', 'Meals', 'Groceries', 'Fresh fruit', 'Bakery', 'Snacks', 'Pickles', 'Local stalls', 'Laptop repair', 'Tailoring', 'Laundry']
+ROW = ''.join(f'<span>{w}</span>' for w in WORDS * 2)
+STRIP = f'<div class="strips" aria-hidden="true"><div class="strip"><div>{ROW}</div></div><div class="strip back"><div>{ROW}</div></div></div>'
 
 page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer {NAME}',
      f'ZenWe is a food delivery app that brings food, groceries and campus services to hostels at SRM University AP and Amrita. Founded and developed by {NAME}. Get the app on Google Play.',
      [SITE, COMPANY, PERSON, APP], f'''<main>
-<section class="hero"><div class="say"><h1>Dinner, groceries and a fixed laptop. Brought to your hostel gate.</h1>
-<p>ZenWe is the food delivery app for students at SRM University AP and Amrita University.</p>
-<p><a class="btn" href="{PLAY}">Get ZenWe on Google Play</a></p></div>
-<div class="table">
+<section class="hero"><div class="say">
+<p class="kicker">SRM University AP &middot; Amrita University</p>
+<h1>Hot food, right at your <em>hostel gate.</em></h1>
+<p class="lede">ZenWe is the food delivery app made for students. Restaurant meals, groceries, local stalls and repairs, in one app.</p>
+<p class="go"><a class="btn" href="{PLAY}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.6.8 1 .5l10.7-9.4c.3-.3.3-.7 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Get it on Google Play</a><a class="ghost" href="#order">See what's on</a></p>
+<ul class="facts"><li><b>COD</b>or ZenWe Wallet</li><li><b>3</b>delivery slots a day</li><li><b>2</b>campuses</li></ul></div>
+<div class="table" aria-hidden="false"><span class="sun"></span>
 <img class="basket" src="@@img/cutout-vegetable-basket.webp" width="719" height="691" alt="Basket of fresh vegetables and fruit">
 <img class="juices" src="@@img/cutout-juices.webp" width="638" height="588" alt="Three glasses of fresh juice">
-<img class="biryani" src="@@img/cutout-biryani-roll-parcel.webp" width="791" height="374" alt="Chicken biryani in a copper handi, a roll and a packed parcel"></div></section>
+<img class="biryani" src="@@img/cutout-biryani-roll-parcel.webp" width="791" height="374" alt="Chicken biryani in a copper handi, a roll and a packed parcel">
+<div class="ticket"><img src="@@img/zenwe-rider.webp" width="372" height="443" alt=""><p><b>Rider at the gate</b>Your rider calls when they arrive.</p></div></div></section>
+{STRIP}
 
-<section class="order"><h2>What you can order</h2><div class="photos">
-<figure class="tall"><img loading="lazy" src="@@img/photo-copper-handi-curry.webp" width="900" height="1407" alt="Curry served in a copper handi"><figcaption><b>Restaurant food</b>Menus from the places around campus.</figcaption></figure>
-<figure><img loading="lazy" src="@@img/photo-fruit-stall.webp" width="1200" height="675" alt="Fruit stall with mangoes, oranges and watermelon"><figcaption><b>Local stalls</b>Small kitchens and stalls near campus.</figcaption></figure>
-<figure class="tall"><img loading="lazy" src="@@img/photo-grocery-bag.webp" width="900" height="1200" alt="Tomatoes and greens in a mesh shopping bag"><figcaption><b>Groceries</b>Snacks, fruit, bakery and daily needs.</figcaption></figure>
-<figure><img loading="lazy" src="@@img/photo-laptop-repair.webp" width="1050" height="510" alt="Hands repairing an open laptop"><figcaption><b>Services</b>Laptop and phone repairs, tailoring and laundry.</figcaption></figure>
+<section class="order" id="order"><div class="head rise"><p class="kicker dark">What you can order</p><h2>Everything a hostel room runs on.</h2></div>
+<div class="photos">
+<figure class="tall rise"><img loading="lazy" src="@@img/photo-copper-handi-curry.webp" width="900" height="1407" alt="Curry served in a copper handi"><figcaption><i>01</i><b>Restaurant food</b>Menus from the places around campus, packed hot.</figcaption></figure>
+<figure class="rise"><img loading="lazy" src="@@img/photo-fruit-stall.webp" width="1200" height="675" alt="Fruit stall with mangoes, oranges and watermelon"><figcaption><i>02</i><b>Local stalls</b>Small kitchens and stalls near campus.</figcaption></figure>
+<figure class="tall rise"><img loading="lazy" src="@@img/photo-grocery-bag.webp" width="900" height="1200" alt="Tomatoes and greens in a mesh shopping bag"><figcaption><i>03</i><b>Groceries</b>Snacks, fruit, bakery and daily needs.</figcaption></figure>
+<figure class="rise"><img loading="lazy" src="@@img/photo-laptop-repair.webp" width="1050" height="510" alt="Hands repairing an open laptop"><figcaption><i>04</i><b>Services</b>Laptop and phone repairs, tailoring and laundry.</figcaption></figure>
 </div></section>
 
-<section class="app"><div class="apptext"><h2>One app for both campuses</h2><p>Restaurants, groceries, stalls and repairs each have their own place in ZenWe. Orders are tracked in the same app.</p><p><a class="btn light" href="{PLAY}">Open in Google Play</a></p></div>
-<div class="screens">{screen('biryani', 'Biryani dishes from restaurants in the ZenWe app')}{screen('groceries', 'Groceries in the ZenWe app')}{screen('local-stalls', 'Local stalls in the ZenWe app')}{screen('tech-repairs', 'Repairs, tailoring and laundry in the ZenWe app')}</div></section>
+<section class="how" id="how"><div class="head rise"><p class="kicker">How it works</p><h2>Three taps. One knock at the gate.</h2></div>
+<ol class="steps">
+<li class="rise"><span>1</span><b>Pick</b>Browse restaurants, stalls and shops on your campus.</li>
+<li class="rise"><span>2</span><b>Pay your way</b>Cash on delivery or ZenWe Wallet. No card needed.</li>
+<li class="rise"><span>3</span><b>Meet your rider</b>Track the order live. Your rider calls you at the gate.</li></ol>
+<div class="road" aria-hidden="true"><img src="@@img/zenwe-rider.webp" width="372" height="443" alt=""></div></section>
 
-<section class="maker">{PORTRAIT} loading="lazy"><div><h2>Made by {NAME}</h2><p>{NAME} is the founder and developer of ZenWe.</p><p><a class="more" href="@@kunjam-shanmukesh/">Meet the founder</a></p></div></section>
+<section class="app"><div class="apptext rise"><p class="kicker">The app</p><h2>One app for both campuses.</h2><p>Restaurants, groceries, stalls and repairs each have their own place. Every order is tracked in the same app.</p><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
+<div class="screens">{PHONES}</div></section>
+
+<section class="maker"><div class="rise">{portrait()}</div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Made by {NAME}.</h2>
+<p>{NAME} is the founder and developer of ZenWe. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founder</a></p></div></section>
 {CONTACT}</main>''')
 
 GIT = 'https://github.com/shanmukesh-developer/'
@@ -108,31 +137,32 @@ PROJECTS = [('BESTA', 'Restaurant system: QR menu, table orders and kitchen scre
             ('Close Chat', 'Private one to one chat in real time.', 'close-chat', None),
             ('StudyOS', 'Algorithm practice that works offline.', 'studyos', None)]
 def tile(name, what, pic, repo):
-    tag, end = (f'a class="tile" href="{GIT}{repo}"', 'a') if repo else ('div class="tile"', 'div')
+    tag, end = (f'a class="tile rise" href="{GIT}{repo}"', 'a') if repo else ('div class="tile rise"', 'div')
     return f'<{tag}><img loading="lazy" src="@@img/project-{pic}.webp" width="760" height="760" alt=""><span><b>{name}</b>{what}</span></{end}>\n'
 
 page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
      f'{NAME} is the founder and developer of ZenWe, the food delivery, grocery and campus services app for SRM University AP and Amrita University.',
      [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COMPANY, APP, FAQ], f'''<main>
-<section class="founder"><div class="say"><h1>Kunjam <span>Shanmukesh</span></h1><p class="role">Founder and developer of ZenWe</p>
-<p>{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
-<p class="go"><a class="btn" href="{PLAY}">ZenWe on Google Play</a><a class="more" href="https://www.linkedin.com/in/kunjam-shanmukesh">LinkedIn</a><a class="more" href="https://github.com/shanmukesh-developer">GitHub</a></p></div>
-{PORTRAIT} fetchpriority="high" class="portrait">
-<img class="rider" src="@@img/zenwe-rider.webp" width="372" height="443" alt="ZenWe rider on a red scooter carrying a parcel"></section>
+<section class="hero founder"><div class="say"><p class="kicker">Founder and developer of ZenWe</p>
+<h1>Kunjam <em>Shanmukesh</em></h1>
+<p class="lede">{NAME} (also written Shanmukesh Kunjam) founded and developed the ZenWe food delivery app, which brings food, groceries and campus services to students at SRM University AP and Amrita University in Andhra Pradesh.</p>
+<p class="go"><a class="btn" href="{PLAY}">ZenWe on Google Play</a><a class="ghost" href="https://www.linkedin.com/in/kunjam-shanmukesh">LinkedIn</a><a class="ghost" href="https://github.com/shanmukesh-developer">GitHub</a></p>
+<ul class="facts"><li><b>ZenWe</b>food delivery app</li><li><b>SRM AP</b>Computer Science</li><li><b>9+</b>projects built</li></ul></div>
+<div class="stage">{portrait(' big')}<img class="rider" src="@@img/zenwe-rider.webp" width="372" height="443" alt="ZenWe rider on a red scooter carrying a parcel"></div></section>
 
-<section class="app built"><div class="apptext"><h2>ZenWe</h2><p>A food delivery app that also handles groceries, local stalls, repairs, tailoring and laundry. Live on Google Play.</p><p><a class="btn light" href="{PLAY}">Open in Google Play</a></p></div>
-<div class="screens">{screen('biryani', 'Biryani dishes from restaurants in the ZenWe app')}{screen('groceries', 'Groceries in the ZenWe app')}{screen('local-stalls', 'Local stalls in the ZenWe app')}{screen('tech-repairs', 'Repairs, tailoring and laundry in the ZenWe app')}</div></section>
+<section class="app built"><div class="apptext rise"><p class="kicker">The main work</p><h2>ZenWe</h2><p>A food delivery app that also handles groceries, local stalls, repairs, tailoring and laundry. Live on Google Play.</p><p><a class="btn" href="{PLAY}">Open in Google Play</a></p></div>
+<div class="screens">{PHONES}</div></section>
 
-<section class="games"><div class="apptext"><h2>SV Game Zone</h2><p>35 free games, from Tambola, Ludo and Rummy to arcade. Play with friends online and talk on voice chat, in the browser or on Android.</p><p class="go"><a class="btn" href="https://sv-game-zone.onrender.com/">Play in the browser</a><a class="more" href="{GIT}houseee-game">Code on GitHub</a></p></div>
-<div class="cards"><img class="big" loading="lazy" src="@@img/sv-game-zone-rummy.webp" width="1100" height="755" alt="Rummy in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-tambola.webp" width="266" height="355" alt="Tambola in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-ludo.webp" width="267" height="355" alt="Ludo in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-snakes-ladders.webp" width="266" height="355" alt="Snakes and Ladders in SV Game Zone"></div></section>
+<section class="games"><div class="apptext rise"><p class="kicker">Also built</p><h2>SV Game Zone</h2><p>35 free games, from Tambola, Ludo and Rummy to arcade. Play with friends online and talk on voice chat, in the browser or on Android.</p><p class="go"><a class="btn violet" href="https://sv-game-zone.onrender.com/">Play in the browser</a><a class="ghost" href="{GIT}houseee-game">Code on GitHub</a></p></div>
+<div class="cards rise"><img class="big" loading="lazy" src="@@img/sv-game-zone-rummy.webp" width="1100" height="755" alt="Rummy in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-tambola.webp" width="266" height="355" alt="Tambola in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-ludo.webp" width="267" height="355" alt="Ludo in SV Game Zone"><img loading="lazy" src="@@img/sv-game-zone-snakes-ladders.webp" width="266" height="355" alt="Snakes and Ladders in SV Game Zone"></div></section>
 
-<section class="also"><h2>More projects</h2><div class="tiles">
-<a class="tile watcher" href="{URL}sv-watcher/"><img loading="lazy" src="@@img/sv-watcher-icon.webp" width="320" height="320" alt="SV Watcher icon"><span><b>SV Watcher</b>Watch films in sync with friends, with voice and chat. Free for Windows.</span></a>
+<section class="also"><div class="head rise"><p class="kicker dark">More projects</p><h2>More things built.</h2></div><div class="tiles">
+<a class="tile watcher rise" href="{URL}sv-watcher/"><img loading="lazy" src="@@img/sv-watcher-icon.webp" width="320" height="320" alt="SV Watcher icon"><span><b>SV Watcher</b>Watch films in sync with friends, with voice and chat. Free for Windows.</span></a>
 {''.join(tile(*t) for t in PROJECTS)}</div></section>
 
-<section class="qa"><h2>About ZenWe</h2><div>
-{''.join(f"<h3>{q}</h3><p>{a}</p>" for q, a in QA)}</div></section>
-{CONTACT}</main>''', share='kunjam-shanmukesh-share.jpg')
+<section class="qa"><div class="rise"><p class="kicker dark">Questions</p><h2>About ZenWe</h2></div><div class="list">
+{''.join(f"<div class='item rise'><h3>{q}</h3><p>{a}</p></div>" for q, a in QA)}</div></section>
+{CONTACT}</main>''', share='kunjam-shanmukesh-founder-share-2026-12-18.jpg')
 
 root = pathlib.Path(__file__).parent
 (root / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n', newline='\n')
