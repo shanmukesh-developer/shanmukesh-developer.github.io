@@ -1134,9 +1134,15 @@ body:has(.pf2) .bar a.pill { color: #111 !important; }
 @media (max-width: 1000px) { .jr { height: 1500vh; } .jr-line li.now span { font-size: 0; } }
 
 /* ---------- Co-founder (19 Dec): Rohan Malladi beside the founder ---------- */
-.maker.duo { grid-template-columns: 460px 1fr; }
-.maker .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: end; }
-.maker .pair .disc + .disc { margin-left: -14%; margin-top: 28%; }
+.maker.duo { grid-template-columns: minmax(0, 560px) 1fr; gap: clamp(40px, 6vw, 88px); }
+.maker .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 28px); align-items: start; }
+.fcard { margin: 0; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.fcard.two { margin-top: 56px; }
+.fcard .disc { width: 100%; box-shadow: 0 30px 60px -30px rgb(178 120 0 / .6), 0 0 0 8px rgb(251 224 75 / .22); transition: translate .5s var(--ease); }
+.fcard:hover .disc { translate: 0 -6px; }
+.maker .fcard .fcap { display: grid; gap: 6px; margin: 0; font-size: 1rem; max-width: none; }
+.maker .fcap b { font: 800 1.1rem/1.2 Bricolage, sans-serif; color: #10243f; letter-spacing: -.01em; }
+.maker .fcap span { justify-self: center; padding: 5px 12px; border-radius: 99px; background: rgb(242 194 48 / .22); color: #8a5a00; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .p2-co { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding: 120px var(--side) 40px; max-width: 1180px; margin: 0 auto; }
 .p2-co .disc { width: 100%; }
 .p2-co .co-name { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .95; margin: 10px 0 18px; color: #111; }
@@ -1144,8 +1150,11 @@ body:has(.pf2) .bar a.pill { color: #111 !important; }
 .p2-co .p2-btns { margin-top: 28px; }
 @media (max-width: 900px) {
   .maker.duo { grid-template-columns: 1fr; }
-  .maker .pair { width: min(88vw, 420px); }
-  .maker .pair .disc { width: auto; }
+  .maker .pair { width: min(100%, 440px); }
+  .maker .pair .disc { width: 100%; }
+  .fcard.two { margin-top: 36px; }
+  .maker .fcap b { font-size: .95rem; }
+  .maker .fcard .fcap span { font-size: .64rem; padding: 4px 9px; letter-spacing: .02em; white-space: nowrap; }
   .p2-co { grid-template-columns: 1fr; padding-top: 84px; }
   .p2-co .disc { width: min(70vw, 300px); }
 }

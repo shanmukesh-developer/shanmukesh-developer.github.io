@@ -14,7 +14,7 @@ PERSON = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#person', 'name': N
           'sameAs': ['https://www.linkedin.com/in/kunjam-shanmukesh', 'https://github.com/shanmukesh-developer', 'https://leetcode.com/u/shannu_3000/']}
 CO = 'Rohan Malladi'
 CO_LINKS = [('GitHub', 'https://github.com/Rohan-malladi'), ('LinkedIn', 'https://www.linkedin.com/in/rohan-malladi-b82439291'), ('LeetCode', 'https://leetcode.com/u/RXBB6c9waR/')]
-CO_PHOTO = '@@img/rohan-malladi-co-founder-portrait-cutout-2026-12-19.webp'
+CO_PHOTO = '@@img/rohan-malladi-co-founder-portrait-cutout-matched-2026-12-19.webp'
 COFOUNDER = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#rohan-malladi', 'name': CO, 'jobTitle': 'Co-founder of ZenWe',
              'description': CO + ' is the co-founder of ZenWe.', 'url': URL + 'kunjam-shanmukesh/#co-founder', 'worksFor': {'@id': URL + '#company'},
              'image': URL + 'img/rohan-malladi-co-founder-original-2026-12-19.jpg', 'sameAs': [u for _, u in CO_LINKS]}
@@ -149,7 +149,10 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <div class="tstage"><span class="tglow"></span><div class="tdevice"><div class="tscreen"><img loading="lazy" src="@@img/biryani.webp" width="560" height="1218" alt="Biryani dishes from restaurants in the ZenWe app"><img loading="lazy" src="@@img/groceries.webp" width="560" height="1218" alt="Groceries in the ZenWe app"><img loading="lazy" src="@@img/local-stalls.webp" width="560" height="1218" alt="Local stalls in the ZenWe app"><img loading="lazy" src="@@img/tech-repairs.webp" width="560" height="1218" alt="Repairs, tailoring and laundry in the ZenWe app"></div><span class="tisland"></span></div></div>
 </div></section>
 
-<section class="maker duo"><div class="rise pair">{portrait()}<div class="disc"><img src="{CO_PHOTO}" width="432" height="571" alt="{CO}, co-founder of ZenWe"></div></div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Made by {NAME} and {CO}.</h2>
+<section class="maker duo"><div class="rise pair">
+<div class="fcard">{portrait()}<p class="fcap"><b>{NAME}</b><span>Founder &amp; developer</span></p></div>
+<div class="fcard two"><div class="disc"><img src="{CO_PHOTO}" width="432" height="571" alt="{CO}, co-founder of ZenWe"></div><p class="fcap"><b>{CO}</b><span>Co-founder</span></p></div>
+</div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Two students.<br>One app for campus.</h2>
 <p>{NAME} is the founder and developer of ZenWe, and {CO} is its co-founder. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founders</a></p></div></section>
 {CONTACT}</main>''')
 
