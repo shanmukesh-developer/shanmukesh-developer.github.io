@@ -215,6 +215,38 @@
   document.querySelectorAll('.rise, main h2.split, figure, .phone').forEach(el => io.observe(el));
   setTimeout(() => document.querySelectorAll('h1.split').forEach(h => h.classList.add('in')), root.classList.contains('intro-on') ? 1500 : 60);
 
+  // 2b. Founders: cards come in one by one, a gold ring draws round each photo, a dot orbits it,
+  // the card tilts toward the pointer and the photo drifts against the scroll for depth.
+  const fcards = [...document.querySelectorAll('.tcard, .co-card')];
+  const routes = [...document.querySelectorAll('.team-grid, .co-grid')];
+  if (still) { fcards.concat(routes).forEach(el => el.classList.add('in')); }
+  else if (fcards.length) {
+    const fio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); }
+    }), { threshold: .25 });
+    fcards.concat(routes).forEach(el => fio.observe(el));
+    if (finePointer) fcards.forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        c.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--tx', 0); c.style.setProperty('--ty', 0); });
+    });
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      fcards.forEach(c => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2) / innerHeight - .5;
+        c.style.setProperty('--py', Math.max(-.6, Math.min(.6, p)).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+    drift();
+  }
+
   // 3. Menu for phones: full screen, big words.
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
   if (burger && menu) {
