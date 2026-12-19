@@ -1161,3 +1161,14 @@ body:has(.pf2) .bar a.pill { color: #111 !important; }
 /* Founder photos sit fully inside their circles: room above the hair, face centred, shoulders follow the curve (19 Dec). */
 .fcard .disc img, .p2-co .disc img { left: 50%; top: 9%; bottom: auto; width: 88%; height: auto; translate: -50% 0; }
 .fcard .disc, .p2-co .disc { box-shadow: inset 0 0 0 6px rgb(255 255 255 / .55), 0 30px 60px -30px rgb(178 120 0 / .6), 0 0 0 8px rgb(251 224 75 / .22); }
+
+/* Three founders (19 Dec): one row of three, middle card staggered down. */
+@media (min-width: 901px) { .maker.duo { grid-template-columns: minmax(0, 720px) 1fr; } }
+.maker .pair { grid-template-columns: repeat(3, 1fr); }
+.p2-co.flip { padding-top: 40px; }
+@media (max-width: 900px) {
+  .maker .pair { width: min(100%, 560px); gap: 12px; }
+  .fcard.two { margin-top: 28px; }
+  .maker .fcard .fcap b { font-size: .9rem; }
+  .maker .fcard .fcap span { font-size: .56rem; padding: 3px 7px; }
+}
