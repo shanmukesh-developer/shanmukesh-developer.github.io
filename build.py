@@ -81,7 +81,7 @@ def page(path, title, desc, graph, body, share='zenwe-share.png'):
 <footer><div class="foot"><a class="brand" href="{home}"><img src="{root}img/zenwe-icon.png" width="36" height="36" alt="">ZenWe</a>
 <p>Food delivery for SRM University AP and Amrita University.<br>Founded and developed by <a href="{root}kunjam-shanmukesh/">{NAME}</a>.</p></div>
 <div class="foot links"><a href="{PLAY}">Google Play</a><a href="tel:{PHONE}">{PHONE_TEXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://api.34-180-17-40.sslip.io/legal">Terms and privacy</a></div><p class="giant" aria-hidden="true">ZenWe</p></footer>
-<script src="{root}site.js?v=28" defer></script>
+<script src="{root}site.js?v=29" defer></script>
 </body>
 </html>
 '''
@@ -103,12 +103,15 @@ TEAM = [
 ]
 def chips(links, cls):
     return ''.join(f'<a class="{cls}" href="{u}" rel="noopener" target="_blank">{t}</a>' for t, u in links)
-def tcard(photo, name, role, line, links, extra):
+def halo(photo, alt):
+    return (f'<div class="halo"><div class="disc"></div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg>'
+            f'<span class="orbit" aria-hidden="true"><i></i></span><div class="pop"><img loading="lazy" src="{photo}" width="432" height="571" alt="{alt}"></div></div>')
+def tcard(photo, name, role, line, links, extra, n=1):
     alt = role.replace('&amp;', 'and').lower()
-    return (f'<article class="tcard{extra}"><div class="halo"><div class="disc"><img loading="lazy" src="{photo}" width="432" height="571" alt="{name}, {alt} of ZenWe"></div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><span class="orbit" aria-hidden="true"><i></i></span></div>'
+    return (f'<article class="tcard{extra}"><span class="tnum" aria-hidden="true">0{n}</span>{halo(photo, f"{name}, {alt} of ZenWe")}'
             f'<div class="tbody"><span class="trole">{role}</span><h3>{name}</h3><p>{line}</p><div class="tlinks">{chips(links, "")}</div></div></article>')
 def cocard(i, photo, name, text, links):
-    return (f'<article class="co-card p2-r" id="{i}"><div class="halo"><div class="disc"><img loading="lazy" src="{photo}" width="432" height="571" alt="{name}, co-founder of ZenWe"></div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><span class="orbit" aria-hidden="true"><i></i></span></div>'
+    return (f'<article class="co-card p2-r" id="{i}">{halo(photo, f"{name}, co-founder of ZenWe")}'
             f'<h3 class="co-name">{name}.</h3><p class="co-text">{text}</p><p class="p2-btns">{chips(links, "p2-pill ghost")}</p></article>')
 def phone(name, alt): return f'<div class="phone"><img loading="lazy" src="@@img/{name}.webp" width="560" height="1218" alt="{alt}"></div>'
 PHONES = (phone('biryani', 'Biryani dishes from restaurants in the ZenWe app') + phone('groceries', 'Groceries in the ZenWe app')
@@ -171,7 +174,7 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 
 <section class="team" id="founders"><div class="team-head rise"><div><p class="kicker dark">Built on campus</p><h2>Three students.<br>One app for campus.</h2></div>
 <div><p>{NAME} is the founder and developer of ZenWe, with co-founders {CO} and {JAG}. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founders</a></p></div></div>
-<div class="team-grid">{''.join(tcard(*t) for t in TEAM)}</div></section>
+<div class="team-grid">{''.join(tcard(*t, n=k + 1) for k, t in enumerate(TEAM))}</div></section>
 {CONTACT}</main>''')
 
 GIT = 'https://github.com/shanmukesh-developer/'
