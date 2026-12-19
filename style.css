@@ -1158,3 +1158,6 @@ body:has(.pf2) .bar a.pill { color: #111 !important; }
   .p2-co { grid-template-columns: 1fr; padding-top: 84px; }
   .p2-co .disc { width: min(70vw, 300px); }
 }
+/* Founder photos sit fully inside their circles: room above the hair, face centred, shoulders follow the curve (19 Dec). */
+.fcard .disc img, .p2-co .disc img { left: 50%; top: 9%; bottom: auto; width: 88%; height: auto; translate: -50% 0; }
+.fcard .disc, .p2-co .disc { box-shadow: inset 0 0 0 6px rgb(255 255 255 / .55), 0 30px 60px -30px rgb(178 120 0 / .6), 0 0 0 8px rgb(251 224 75 / .22); }
