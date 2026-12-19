@@ -12,9 +12,15 @@ PERSON = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#person', 'name': N
           'image': URL + 'img/kunjam-shanmukesh-founder-of-zenwe-headshot.jpg',
           'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'SRM University AP'},
           'sameAs': ['https://www.linkedin.com/in/kunjam-shanmukesh', 'https://github.com/shanmukesh-developer', 'https://leetcode.com/u/shannu_3000/']}
+CO = 'Rohan Malladi'
+CO_LINKS = [('GitHub', 'https://github.com/Rohan-malladi'), ('LinkedIn', 'https://www.linkedin.com/in/rohan-malladi-b82439291'), ('LeetCode', 'https://leetcode.com/u/RXBB6c9waR/')]
+CO_PHOTO = '@@img/rohan-malladi-co-founder-portrait-cutout-2026-12-19.webp'
+COFOUNDER = {'@type': 'Person', '@id': URL + 'kunjam-shanmukesh/#rohan-malladi', 'name': CO, 'jobTitle': 'Co-founder of ZenWe',
+             'description': CO + ' is the co-founder of ZenWe.', 'url': URL + 'kunjam-shanmukesh/#co-founder', 'worksFor': {'@id': URL + '#company'},
+             'image': URL + 'img/rohan-malladi-co-founder-original-2026-12-19.jpg', 'sameAs': [u for _, u in CO_LINKS]}
 COMPANY = {'@type': 'Organization', '@id': URL + '#company', 'name': 'ZenWe', 'alternateName': 'Zenwe Community and Services', 'url': URL, 'logo': URL + 'img/zenwe-icon.png',
            'description': 'ZenWe is a food delivery app. It delivers food, groceries and campus services to hostels at SRM University AP and Amrita University.',
-           'founder': {'@id': URL + 'kunjam-shanmukesh/#person'}, 'email': MAIL, 'telephone': PHONE,
+           'founder': [{'@id': URL + 'kunjam-shanmukesh/#person'}, {'@id': URL + 'kunjam-shanmukesh/#rohan-malladi'}], 'email': MAIL, 'telephone': PHONE,
            'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'telephone': PHONE, 'email': MAIL, 'areaServed': 'IN'},
            'sameAs': [PLAY]}
 APP = {'@type': 'MobileApplication', 'name': 'ZenWe', 'operatingSystem': 'Android', 'applicationCategory': 'ShoppingApplication',
@@ -93,7 +99,7 @@ STRIP = f'<div class="strips" aria-hidden="true"><div class="strip"><div>{ROW}</
 
 page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer {NAME}',
      f'ZenWe is a food delivery app that brings food, groceries and campus services to hostels at SRM University AP and Amrita. Founded and developed by {NAME}. Get the app on Google Play.',
-     [SITE, COMPANY, PERSON, APP], f'''<main>
+     [SITE, COMPANY, PERSON, COFOUNDER, APP], f'''<main>
 <div class="intro" aria-hidden="true"><script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('zwIntro')) {{ document.currentScript.parentNode.classList.add('show'); document.documentElement.classList.add('intro-on'); }}</script>
 <span class="isun"></span><p class="iword"><span>Z</span><span>e</span><span>n</span><span>W</span><span>e</span></p><p class="iline">Hot food at your hostel gate</p></div>
 <section class="hero"><div class="say">
@@ -143,8 +149,8 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <div class="tstage"><span class="tglow"></span><div class="tdevice"><div class="tscreen"><img loading="lazy" src="@@img/biryani.webp" width="560" height="1218" alt="Biryani dishes from restaurants in the ZenWe app"><img loading="lazy" src="@@img/groceries.webp" width="560" height="1218" alt="Groceries in the ZenWe app"><img loading="lazy" src="@@img/local-stalls.webp" width="560" height="1218" alt="Local stalls in the ZenWe app"><img loading="lazy" src="@@img/tech-repairs.webp" width="560" height="1218" alt="Repairs, tailoring and laundry in the ZenWe app"></div><span class="tisland"></span></div></div>
 </div></section>
 
-<section class="maker"><div class="rise">{portrait()}</div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Made by {NAME}.</h2>
-<p>{NAME} is the founder and developer of ZenWe. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founder</a></p></div></section>
+<section class="maker duo"><div class="rise pair">{portrait()}<div class="disc"><img src="{CO_PHOTO}" width="432" height="571" alt="{CO}, co-founder of ZenWe"></div></div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Made by {NAME} and {CO}.</h2>
+<p>{NAME} is the founder and developer of ZenWe, and {CO} is its co-founder. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founders</a></p></div></section>
 {CONTACT}</main>''')
 
 GIT = 'https://github.com/shanmukesh-developer/'
@@ -209,7 +215,7 @@ RIDE = ('<div class="jstage" aria-hidden="true">' + ''.join(_art(k, st[8], st[9]
 
 page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
      f'{NAME} is the founder and developer of ZenWe, the food delivery, grocery and campus services app for SRM University AP and Amrita University.',
-     [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COMPANY, APP], f'''<main class="pf2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@200;300;500&family=JetBrains+Mono:wght@500;700&display=swap">
+     [{'@type': 'ProfilePage', 'url': URL + 'kunjam-shanmukesh/', 'mainEntity': {'@id': URL + 'kunjam-shanmukesh/#person'}}, PERSON, COFOUNDER, COMPANY, APP], f'''<main class="pf2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@200;300;500&family=JetBrains+Mono:wght@500;700&display=swap">
 <section class="jr" id="ride" aria-label="The ride"><div class="jr-pin">
 <canvas class="jr-gl" aria-hidden="true"></canvas><div class="jr-fade" aria-hidden="true"></div>
 <div class="jr-board" aria-hidden="true"><div class="jb-top"><span>ZENWE LINE</span><span class="jb-pl">GATE 1</span><b class="jb-clock">00:00:00</b></div>
@@ -255,6 +261,10 @@ page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
 <p class="p2-big2 p2-r">Mobile apps<br>Servers &amp; data<br><span class="g">Realtime games</span><br>Admin tools</p>
 <div class="p2-cols p2-r"><div><p class="p2-label">Areas</p><ul><li>Food delivery</li><li>Groceries</li><li>Campus services</li><li>Games</li><li>Video</li><li>Learning</li><li>Farming</li></ul></div>
 <div><p class="p2-label">Made with</p><ul><li>React Native</li><li>Node.js</li><li>PostgreSQL</li><li>Electron</li><li>Google Cloud</li><li>Firebase</li></ul></div></div></section>
+
+<section class="p2-co" id="co-founder"><div class="p2-r co-photo"><div class="disc"><img loading="lazy" src="{CO_PHOTO}" width="432" height="571" alt="{CO}, co-founder of ZenWe"></div></div>
+<div class="p2-r"><p class="p2-label">Co-founder</p><h2 class="co-name">{CO}.</h2><p class="co-text">{CO} is the co-founder of ZenWe, building the ZenWe app and server together with {NAME}, from the login codes to the rider tools.</p>
+<p class="p2-btns">{''.join(f'<a class="p2-pill ghost" href="{u}">{t}</a>' for t, u in CO_LINKS)}</p></div></section>
 
 <section class="p2-letter-wrap"><div class="p2-letter p2-r"><p>ZenWe started with a simple problem: food on campus was hard to get to the hostel gate, on time, at a fair price.</p>
 <p>So I built the app, the server, the rider app and the admin tools, and kept going until students could order in three taps.</p>

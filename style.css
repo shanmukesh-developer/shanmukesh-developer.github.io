@@ -1132,3 +1132,20 @@ body:has(.pf2) .bar a.pill { color: #111 !important; }
 .jr-line li:last-child i { left: auto; right: 0; }
 .jr-line li.now i { scale: 1.35; }
 @media (max-width: 1000px) { .jr { height: 1500vh; } .jr-line li.now span { font-size: 0; } }
+
+/* ---------- Co-founder (19 Dec): Rohan Malladi beside the founder ---------- */
+.maker.duo { grid-template-columns: 460px 1fr; }
+.maker .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: end; }
+.maker .pair .disc + .disc { margin-left: -14%; margin-top: 28%; }
+.p2-co { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding: 120px var(--side) 40px; max-width: 1180px; margin: 0 auto; }
+.p2-co .disc { width: 100%; }
+.p2-co .co-name { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .95; margin: 10px 0 18px; color: #111; }
+.p2-co .co-text { font-size: 1.15rem; line-height: 1.6; color: #555; max-width: 34em; margin: 0; }
+.p2-co .p2-btns { margin-top: 28px; }
+@media (max-width: 900px) {
+  .maker.duo { grid-template-columns: 1fr; }
+  .maker .pair { width: min(88vw, 420px); }
+  .maker .pair .disc { width: auto; }
+  .p2-co { grid-template-columns: 1fr; padding-top: 84px; }
+  .p2-co .disc { width: min(70vw, 300px); }
+}
