@@ -1133,42 +1133,46 @@ body:has(.pf2) .bar a.pill { color: #111 !important; }
 .jr-line li.now i { scale: 1.35; }
 @media (max-width: 1000px) { .jr { height: 1500vh; } .jr-line li.now span { font-size: 0; } }
 
-/* ---------- Co-founder (19 Dec): Rohan Malladi beside the founder ---------- */
-.maker.duo { grid-template-columns: minmax(0, 560px) 1fr; gap: clamp(40px, 6vw, 88px); }
-.maker .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 28px); align-items: start; }
-.fcard { margin: 0; display: grid; gap: 18px; justify-items: center; text-align: center; }
-.fcard.two { margin-top: 56px; }
-.fcard .disc { width: 100%; box-shadow: 0 30px 60px -30px rgb(178 120 0 / .6), 0 0 0 8px rgb(251 224 75 / .22); transition: translate .5s var(--ease); }
-.fcard:hover .disc { translate: 0 -6px; }
-.maker .fcard .fcap { display: grid; gap: 6px; margin: 0; font-size: 1rem; max-width: none; }
-.maker .fcap b { font: 800 1.1rem/1.2 Bricolage, sans-serif; color: #10243f; letter-spacing: -.01em; }
-.maker .fcap span { justify-self: center; padding: 5px 12px; border-radius: 99px; background: rgb(242 194 48 / .22); color: #8a5a00; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.p2-co { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding: 120px var(--side) 40px; max-width: 1180px; margin: 0 auto; }
-.p2-co .disc { width: 100%; }
-.p2-co .co-name { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .95; margin: 10px 0 18px; color: #111; }
-.p2-co .co-text { font-size: 1.15rem; line-height: 1.6; color: #555; max-width: 34em; margin: 0; }
-.p2-co .p2-btns { margin-top: 28px; }
+/* ---------- Founders (19 Dec): heading row + three equal cards ---------- */
+.team { padding-block: 120px; }
+.team-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; margin-bottom: 56px; }
+.team-head h2 { margin: 10px 0 0; }
+.team-head p { margin: 0; font-size: 1.15rem; color: var(--soft); max-width: 32em; }
+.team-head p + p { margin-top: 22px; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 32px); }
+.tcard { display: grid; grid-template-rows: auto 1fr; gap: 22px; padding: 30px 26px 26px; border-radius: 28px; background: #fff; border: 1px solid rgb(16 36 63 / .07); box-shadow: 0 24px 50px -34px rgb(16 36 63 / .35); transition: translate .45s var(--ease), box-shadow .45s var(--ease); }
+.tcard:hover { translate: 0 -6px; box-shadow: 0 34px 60px -34px rgb(16 36 63 / .45); }
+.tcard.lead { border-color: rgb(242 194 48 / .6); box-shadow: 0 24px 50px -30px rgb(178 120 0 / .45); }
+.tcard .disc { width: min(100%, 220px); justify-self: center; box-shadow: inset 0 0 0 6px rgb(255 255 255 / .55), 0 0 0 8px rgb(251 224 75 / .22); }
+.tcard .disc img, .co-card .disc img { left: 50%; top: 9%; bottom: auto; width: 88%; height: auto; translate: -50% 0; }
+.tbody { display: grid; align-content: start; justify-items: center; text-align: center; gap: 8px; }
+.trole { padding: 5px 12px; border-radius: 99px; background: rgb(242 194 48 / .22); color: #8a5a00; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.tbody h3 { margin: 4px 0 0; font: 800 1.35rem/1.15 Bricolage, sans-serif; color: #10243f; letter-spacing: -.015em; }
+.tbody p { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--soft); max-width: 24em; }
+.tlinks { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+.tlinks a { padding: 7px 14px; border-radius: 99px; border: 1px solid rgb(16 36 63 / .14); color: #10243f; font-size: .85rem; font-weight: 600; text-decoration: none; transition: background .25s, border-color .25s, color .25s; }
+.tlinks a:hover { background: #10243f; border-color: #10243f; color: #fff; }
+.p2-co { padding: 120px var(--side) 40px; max-width: 1180px; margin: 0 auto; }
+.p2-co .co-title { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .95; margin: 10px 0 0; color: #111; }
+.co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 56px; }
+.co-card { display: grid; justify-items: start; align-content: start; padding: 36px; border-radius: 32px; background: #faf8f2; border: 1px solid rgb(0 0 0 / .06); }
+.co-card .disc { width: min(100%, 240px); box-shadow: inset 0 0 0 6px rgb(255 255 255 / .55), 0 0 0 8px rgb(251 224 75 / .22); }
+.co-card .co-name { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; margin: 28px 0 12px; color: #111; }
+.co-card .co-text { font-size: 1.05rem; line-height: 1.6; color: #555; margin: 0; }
+.co-card .p2-btns { margin-top: 24px; }
 @media (max-width: 900px) {
-  .maker.duo { grid-template-columns: 1fr; }
-  .maker .pair { width: min(100%, 440px); }
-  .maker .pair .disc { width: 100%; }
-  .fcard.two { margin-top: 36px; }
-  .maker .fcap b { font-size: .95rem; }
-  .maker .fcard .fcap span { font-size: .64rem; padding: 4px 9px; letter-spacing: .02em; white-space: nowrap; }
-  .p2-co { grid-template-columns: 1fr; padding-top: 84px; }
-  .p2-co .disc { width: min(70vw, 300px); }
-}
-/* Founder photos sit fully inside their circles: room above the hair, face centred, shoulders follow the curve (19 Dec). */
-.fcard .disc img, .p2-co .disc img { left: 50%; top: 9%; bottom: auto; width: 88%; height: auto; translate: -50% 0; }
-.fcard .disc, .p2-co .disc { box-shadow: inset 0 0 0 6px rgb(255 255 255 / .55), 0 30px 60px -30px rgb(178 120 0 / .6), 0 0 0 8px rgb(251 224 75 / .22); }
-
-/* Three founders (19 Dec): one row of three, middle card staggered down. */
-@media (min-width: 901px) { .maker.duo { grid-template-columns: minmax(0, 720px) 1fr; } }
-.maker .pair { grid-template-columns: repeat(3, 1fr); }
-.p2-co.flip { padding-top: 40px; }
-@media (max-width: 900px) {
-  .maker .pair { width: min(100%, 560px); gap: 12px; }
-  .fcard.two { margin-top: 28px; }
-  .maker .fcard .fcap b { font-size: .9rem; }
-  .maker .fcard .fcap span { font-size: .56rem; padding: 3px 7px; }
+  .team { padding-block: 84px; }
+  .team-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 32px; }
+  .team-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tcard { grid-template-columns: 104px 1fr; grid-template-rows: none; gap: 18px; padding: 18px; align-items: center; border-radius: 22px; }
+  .tcard .disc { width: 104px; box-shadow: inset 0 0 0 4px rgb(255 255 255 / .55), 0 0 0 5px rgb(251 224 75 / .22); }
+  .tbody { justify-items: start; text-align: left; gap: 5px; }
+  .trole { font-size: .62rem; padding: 3px 9px; }
+  .tbody h3 { font-size: 1.1rem; }
+  .tbody p { font-size: .88rem; }
+  .tlinks { justify-content: flex-start; margin-top: 6px; }
+  .tlinks a { padding: 5px 11px; font-size: .78rem; }
+  .co-grid { grid-template-columns: 1fr; margin-top: 36px; }
+  .co-card { padding: 26px; }
+  .co-card .disc { width: min(60vw, 200px); }
 }

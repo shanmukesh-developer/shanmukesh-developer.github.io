@@ -96,6 +96,20 @@ CONTACT = f'''<section class="contact" id="contact"><div class="rise"><p class="
 PHOTO = '@@img/kunjam-shanmukesh-founder-portrait-cutout.webp'
 def portrait(extra=''):
     return f'<div class="disc{extra}"><img src="{PHOTO}" width="432" height="571" alt="{NAME}, founder and developer of ZenWe"></div>'
+TEAM = [
+    (PHOTO, NAME, 'Founder &amp; developer', 'Designs and builds the ZenWe apps, website and server.', [('GitHub', 'https://github.com/shanmukesh-developer'), ('LinkedIn', 'https://www.linkedin.com/in/kunjam-shanmukesh')], ' lead'),
+    (CO_PHOTO, CO, 'Co-founder', 'Builds the app and server with Kunjam, from login codes to rider tools.', CO_LINKS[:2], ''),
+    (JAG_PHOTO, JAG, 'Co-founder', 'Helps build ZenWe and grow it across campus.', JAG_LINKS, ''),
+]
+def chips(links, cls):
+    return ''.join(f'<a class="{cls}" href="{u}" rel="noopener" target="_blank">{t}</a>' for t, u in links)
+def tcard(photo, name, role, line, links, extra):
+    alt = role.replace('&amp;', 'and').lower()
+    return (f'<article class="tcard{extra}"><div class="disc"><img loading="lazy" src="{photo}" width="432" height="571" alt="{name}, {alt} of ZenWe"></div>'
+            f'<div class="tbody"><span class="trole">{role}</span><h3>{name}</h3><p>{line}</p><div class="tlinks">{chips(links, "")}</div></div></article>')
+def cocard(i, photo, name, text, links):
+    return (f'<article class="co-card p2-r" id="{i}"><div class="disc"><img loading="lazy" src="{photo}" width="432" height="571" alt="{name}, co-founder of ZenWe"></div>'
+            f'<h3 class="co-name">{name}.</h3><p class="co-text">{text}</p><p class="p2-btns">{chips(links, "p2-pill ghost")}</p></article>')
 def phone(name, alt): return f'<div class="phone"><img loading="lazy" src="@@img/{name}.webp" width="560" height="1218" alt="{alt}"></div>'
 PHONES = (phone('biryani', 'Biryani dishes from restaurants in the ZenWe app') + phone('groceries', 'Groceries in the ZenWe app')
           + phone('local-stalls', 'Local stalls in the ZenWe app') + phone('tech-repairs', 'Repairs, tailoring and laundry in the ZenWe app'))
@@ -155,12 +169,9 @@ page('', f'ZenWe food delivery app for SRM AP and Amrita | Founder and developer
 <div class="tstage"><span class="tglow"></span><div class="tdevice"><div class="tscreen"><img loading="lazy" src="@@img/biryani.webp" width="560" height="1218" alt="Biryani dishes from restaurants in the ZenWe app"><img loading="lazy" src="@@img/groceries.webp" width="560" height="1218" alt="Groceries in the ZenWe app"><img loading="lazy" src="@@img/local-stalls.webp" width="560" height="1218" alt="Local stalls in the ZenWe app"><img loading="lazy" src="@@img/tech-repairs.webp" width="560" height="1218" alt="Repairs, tailoring and laundry in the ZenWe app"></div><span class="tisland"></span></div></div>
 </div></section>
 
-<section class="maker duo"><div class="rise pair">
-<div class="fcard">{portrait()}<p class="fcap"><b>{NAME}</b><span>Founder &amp; developer</span></p></div>
-<div class="fcard two"><div class="disc"><img src="{CO_PHOTO}" width="432" height="571" alt="{CO}, co-founder of ZenWe"></div><p class="fcap"><b>{CO}</b><span>Co-founder</span></p></div>
-<div class="fcard"><div class="disc"><img src="{JAG_PHOTO}" width="432" height="571" alt="{JAG}, co-founder of ZenWe"></div><p class="fcap"><b>{JAG}</b><span>Co-founder</span></p></div>
-</div><div class="rise"><p class="kicker dark">Built on campus</p><h2>Three students.<br>One app for campus.</h2>
-<p>{NAME} is the founder and developer of ZenWe, with co-founders {CO} and {JAG}. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founders</a></p></div></section>
+<section class="team" id="founders"><div class="team-head rise"><div><p class="kicker dark">Built on campus</p><h2>Three students.<br>One app for campus.</h2></div>
+<div><p>{NAME} is the founder and developer of ZenWe, with co-founders {CO} and {JAG}. ZenWe was built as a student project, for the hostels right around campus.</p><p><a class="ghost dark" href="@@kunjam-shanmukesh/">Meet the founders</a></p></div></div>
+<div class="team-grid rise">{''.join(tcard(*t) for t in TEAM)}</div></section>
 {CONTACT}</main>''')
 
 GIT = 'https://github.com/shanmukesh-developer/'
@@ -272,12 +283,7 @@ page('kunjam-shanmukesh/', f'{NAME}, founder and developer of ZenWe',
 <div class="p2-cols p2-r"><div><p class="p2-label">Areas</p><ul><li>Food delivery</li><li>Groceries</li><li>Campus services</li><li>Games</li><li>Video</li><li>Learning</li><li>Farming</li></ul></div>
 <div><p class="p2-label">Made with</p><ul><li>React Native</li><li>Node.js</li><li>PostgreSQL</li><li>Electron</li><li>Google Cloud</li><li>Firebase</li></ul></div></div></section>
 
-<section class="p2-co" id="co-founder"><div class="p2-r co-photo"><div class="disc"><img loading="lazy" src="{CO_PHOTO}" width="432" height="571" alt="{CO}, co-founder of ZenWe"></div></div>
-<div class="p2-r"><p class="p2-label">Co-founder</p><h2 class="co-name">{CO}.</h2><p class="co-text">{CO} is a co-founder of ZenWe, building the ZenWe app and server together with {NAME}, from the login codes to the rider tools.</p>
-<p class="p2-btns">{''.join(f'<a class="p2-pill ghost" href="{u}">{t}</a>' for t, u in CO_LINKS)}</p></div></section>
-<section class="p2-co flip" id="co-founder-jagadeesh"><div class="p2-r co-photo"><div class="disc"><img loading="lazy" src="{JAG_PHOTO}" width="432" height="571" alt="{JAG}, co-founder of ZenWe"></div></div>
-<div class="p2-r"><p class="p2-label">Co-founder</p><h2 class="co-name">{JAG}.</h2><p class="co-text">{JAG} is a co-founder of ZenWe, building and growing it together with {NAME} and {CO}.</p>
-<p class="p2-btns">{''.join(f'<a class="p2-pill ghost" href="{u}">{t}</a>' for t, u in JAG_LINKS)}</p></div></section>
+<section class="p2-co" id="co-founders"><div class="p2-r co-head"><p class="p2-label">Co-founders</p><h2 class="co-title">Built together.</h2></div><div class="co-grid">{cocard('co-founder', CO_PHOTO, CO, CO + ' is a co-founder of ZenWe, building the ZenWe app and server together with ' + NAME + ', from the login codes to the rider tools.', CO_LINKS)}{cocard('co-founder-jagadeesh', JAG_PHOTO, JAG, JAG + ' is a co-founder of ZenWe, building and growing it together with ' + NAME + ' and ' + CO + '.', JAG_LINKS)}</div></section>
 
 <section class="p2-letter-wrap"><div class="p2-letter p2-r"><p>ZenWe started with a simple problem: food on campus was hard to get to the hostel gate, on time, at a fair price.</p>
 <p>So I built the app, the server, the rider app and the admin tools, and kept going until students could order in three taps.</p>
